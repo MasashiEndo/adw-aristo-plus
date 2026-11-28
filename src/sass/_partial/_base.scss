@@ -1,0 +1,189 @@
+@use "sass:math";
+
+/* =============================================================================
+Basic style
+========================================================================== */
+html {
+	overflow-x: hidden;
+	scroll-behavior: smooth;
+}
+
+body {
+	position: relative;
+	overflow-x: hidden;
+	word-break: break-all;
+}
+
+
+/*==============================================================================
+Media
+============================================================================= */
+/*
+  sp
+----------------------------------------------- */
+$sp :767px;
+
+@mixin sp {
+	@media screen and (max-width: ($sp)) {
+		@content;
+	}
+}
+
+/*
+  pc
+----------------------------------------------- */
+$pc :768px;
+
+@mixin pc {
+	@media screen and (min-width: ($pc)) {
+		@content;
+	}
+}
+
+/*
+  xl-pc
+----------------------------------------------- */
+$xl-pc :2001px;
+
+@mixin xl-pc {
+	@media screen and (min-width: ($xl-pc)) {
+		@content;
+	}
+}
+
+/*==============================================================================
+Accessibility
+============================================================================= */
+.screen-reader-text {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	clip: rect(1px, 1px, 1px, 1px);
+}
+
+h1,
+h2,
+h3 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font: inherit;
+	font-weight: inherit;
+}
+
+
+/*==============================================================================
+font-size
+============================================================================= */
+$base-font-size: 16;
+
+@function rem($pixels) {
+	@return math.div($pixels, $base-font-size) * 1rem;
+}
+
+
+/*
+	  mobile
+  ----------------------------------------------- */
+@include sp {
+	html {
+		font-size: math.div(100vw * 16, 750);
+	}
+
+	p {
+		font-size: rem(16);
+	}
+}
+
+/*
+  PC
+  ----------------------------------------------- */
+@include pc {
+	html {
+		font-size: math.div(100vw * 16, 1440);
+	}
+
+	p {
+		font-size: rem(16);
+	}
+}
+
+/*
+  xl-PC
+  ----------------------------------------------- */
+@include xl-pc {
+	html {
+		font-size: 1rem;
+	}
+
+	p {
+		font-size: rem(16);
+	}
+}
+
+/*==============================================================================
+Responsive
+============================================================================= */
+@include sp {
+	.inner {
+		margin: 0 auto;
+		position: relative;
+	}
+
+	.pc-only {
+		display: none;
+	}
+
+	.sp-only {
+		display: block;
+	}
+
+	// コンポーネント側の display 指定より優先して非表示
+	p.pc-only,
+	div.pc-only,
+	span.pc-only,
+	br.pc-only,
+	h1.pc-only,
+	h2.pc-only,
+	h3.pc-only,
+	h4.pc-only,
+	li.pc-only,
+	ul.pc-only {
+		display: none;
+	}
+}
+
+@include pc {
+	.inner {
+		width: rem(1200);
+		margin: 0 auto;
+		position: relative;
+	}
+
+	.sp-only {
+		display: none;
+	}
+
+	div.sp-only,
+	p.sp-only,
+	span.sp-only,
+	br.sp-only,
+	h1.sp-only,
+	h2.sp-only,
+	h3.sp-only,
+	h4.sp-only,
+	li.sp-only,
+	ul.sp-only {
+		display: none;
+	}
+
+	.pc-only {
+		display: block;
+	}
+
+	span.pc-only,
+	br.pc-only {
+		display: inline;
+	}
+}

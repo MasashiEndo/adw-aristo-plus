@@ -1,0 +1,113 @@
+@use 'base'as *;
+
+/*==============================================================================
+CTA
+============================================================================= */
+@include sp {
+    .cta {
+        padding: rem(61) 0;
+
+        &--navy {
+            background: #1e2b51;
+        }
+
+        &__inner {
+            width: rem(690);
+            margin-inline: auto;
+            background: #fff;
+            border-radius: rem(8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: rem(56) 0 rem(33);
+        }
+
+        &__title {
+            width: rem(602.5);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__btn {
+            width: rem(610);
+            margin-top: rem(30);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &--fv {
+            height: rem(402);
+            padding: 0;
+            position: relative;
+        }
+
+        &--fv &__inner {
+            position: absolute;
+            top: rem(-30);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+    }
+}
+
+@include pc {
+    .cta {
+        height: rem(273);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &--navy {
+            background: #1e2b51;
+        }
+
+        &__inner {
+            width: rem(1024);
+            height: rem(200);
+            background: #fff;
+            border-radius: rem(8);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 rem(89) 0 rem(88);
+        }
+
+        &__title {
+            width: rem(426);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__btn {
+            width: rem(541);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &--fv {
+            height: rem(256);
+            position: relative;
+        }
+
+        &--fv &__inner {
+            position: absolute;
+            top: rem(-20);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+    }
+}

@@ -1,0 +1,197 @@
+@use 'base'as *;
+
+/*==============================================================================
+FV
+============================================================================= */
+@include sp {
+    .fv {
+        position: relative;
+        height: rem(823);
+
+        &--bg {
+            background-image: url(../images/fv_bg-sp.webp);
+            background-repeat: no-repeat;
+            background-position: top center;
+            background-size: 100% 100%;
+        }
+
+        &__inner {
+            height: 100%;
+        }
+
+        &__title {
+            position: absolute;
+            top: rem(56);
+            left: rem(30);
+            width: rem(396);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__badge {
+            position: absolute;
+            top: rem(34);
+            right: rem(31);
+            width: rem(263.5);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__branding {
+            position: absolute;
+            top: calc(100% - rem(149));
+            left: 0;
+            right: 0;
+            margin-inline: auto;
+            width: rem(690);
+            z-index: 3;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__achievement {
+            position: relative;
+            z-index: 2;
+            margin-top: 0;
+            padding-top: rem(52);
+            padding-bottom: rem(49);
+
+            &--bg {
+                background: linear-gradient(90deg, #0d1c38 0%, #0f2956 52%, #0d1c39 100%);
+            }
+        }
+
+        &__achievement-img {
+            width: rem(704.5);
+            margin-inline: auto;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__achievement-note {
+            width: rem(690);
+            margin: rem(16) auto 0;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 400;
+            font-size: rem(20);
+            line-height: rem(25);
+            letter-spacing: 0;
+            color: #e5e3e0;
+        }
+    }
+}
+
+@include pc {
+    .fv {
+        position: relative;
+        height: rem(492);
+
+        &--bg {
+            background-image: url(../images/fv_bg.webp), linear-gradient(to right, #304363, #202b47);
+            background-repeat: no-repeat;
+            background-position: center top;
+            background-size: 100% 100%, 100% 100%;
+        }
+
+        &__inner {
+            height: 100%;
+        }
+
+        &__title {
+            position: absolute;
+            top: rem(72);
+            left: rem(43);
+            width: rem(381);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__badge {
+            position: absolute;
+            top: rem(41);
+            right: rem(5);
+            width: rem(461.5);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__branding {
+            position: absolute;
+            top: calc(100% - rem(96));
+            left: 0;
+            right: 0;
+            margin-inline: auto;
+            width: rem(640);
+            z-index: 3;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__achievement {
+            position: relative;
+            z-index: 2;
+            margin-top: rem(-2);
+            padding-top: rem(42);
+            padding-bottom: rem(37);
+
+            &--bg {
+                background: linear-gradient(90deg, #0d1c38 0%, #0f2956 52%, #0d1c39 100%);
+            }
+        }
+
+        &__achievement-img {
+            width: rem(1092);
+            margin-inline: auto;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__achievement-note {
+            width: rem(1092);
+            margin: rem(16) auto 0;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 400;
+            font-size: rem(15);
+            line-height: rem(20);
+            letter-spacing: 0.06em;
+            color: #e5e3e0;
+        }
+    }
+}
+
+@include xl-pc {
+    .fv {
+        &--bg {
+            background-size: rem(2000) 100%, 100% 100%;
+        }
+
+        &__achievement-note {
+            width: rem(1200);
+            margin-top: rem(12);
+        }
+    }
+}

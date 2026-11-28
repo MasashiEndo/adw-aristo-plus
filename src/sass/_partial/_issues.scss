@@ -1,0 +1,137 @@
+@use 'base'as *;
+
+/*==============================================================================
+Issues
+============================================================================= */
+@include sp {
+    .issues {
+        &--bg {
+            background-image: url(../images/issues_bg-sp.webp),
+                linear-gradient(to bottom, #ffffff 0%, #f8f8fa 35%, #f2f2f4 50%, #f8f8fa 70%, #ffffff 100%);
+            background-repeat: no-repeat, no-repeat;
+            background-position: center rem(-49), top;
+            background-size: 100% auto, 100% 100%;
+        }
+
+        &__inner {
+            width: rem(610);
+            padding-top: rem(86);
+            padding-bottom: 0;
+        }
+
+        &__title {
+            width: rem(504);
+            margin: 0 auto;
+            padding-bottom: 0;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__problems {
+            margin-top: rem(56);
+            display: flex;
+            flex-direction: column;
+            gap: rem(57);
+        }
+
+        &__prob1,
+        &__prob2 {
+            position: relative;
+            box-shadow: 0 rem(5) rem(114) 0 rgba(56, 46, 91, 0.10);
+
+            picture img:not(.issues__prob-dquote) {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__prob-dquote {
+            position: absolute;
+            top: rem(-25);
+            right: rem(26);
+            width: rem(133);
+            height: auto;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        &__solution {
+            width: rem(542);
+            margin: rem(59) auto 0;
+            padding-bottom: rem(69);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+    }
+}
+
+@include pc {
+    .issues {
+        &--bg {
+            background-image: url(../images/issues_bg.webp),
+                linear-gradient(to bottom, #ffffff 0%, #f8f8fa 35%, #f2f2f4 50%, #f8f8fa 70%, #ffffff 100%);
+            background-repeat: no-repeat, no-repeat;
+            background-position: calc(50% - rem(2)) rem(-54), top;
+            background-size: rem(1068) auto, 100% 100%;
+        }
+
+        &__inner {
+            padding-top: rem(78);
+            padding-bottom: rem(109);
+        }
+
+        &__title {
+            width: rem(800.5);
+            margin: 0 auto;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__problems {
+            margin-top: rem(70);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: rem(39);
+        }
+
+        &__prob1,
+        &__prob2 {
+            position: relative;
+            box-shadow: 0 rem(5) rem(114) 0 rgba(56, 46, 91, 0.10);
+
+            picture img:not(.issues__prob-dquote) {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__prob-dquote {
+            position: absolute;
+            top: rem(-16);
+            right: rem(29);
+            width: rem(85);
+            height: auto;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        &__solution {
+            width: rem(741);
+            margin: rem(62) auto 0;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+    }
+}

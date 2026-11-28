@@ -1,0 +1,50 @@
+@use 'base' as *;
+
+/*==============================================================================
+Legal
+============================================================================= */
+@include sp {
+    .legal {
+        background-color: #ffffff;
+
+        &__inner {
+            width: rem(689);
+            margin: 0 auto;
+            padding-top: rem(50);
+            padding-bottom: rem(55);
+        }
+
+        &__txt {
+            font-size: rem(26);
+            line-height: rem(42);
+            letter-spacing: 0.16em;
+            color: #222222;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 400;
+            text-align: left;
+        }
+    }
+}
+
+@include pc {
+    .legal {
+        background-color: #ffffff;
+
+        &__inner {
+            width: rem(1200);
+            margin: 0 auto;
+            padding-top: rem(30);
+            padding-bottom: rem(35);
+        }
+
+        &__txt {
+            font-size: rem(16);
+            line-height: rem(25.6);
+            letter-spacing: 0.1em;
+            color: #222222;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 400;
+            text-align: left;
+        }
+    }
+}

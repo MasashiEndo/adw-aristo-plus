@@ -1,0 +1,236 @@
+@use '../base' as *;
+
+.plus-section {
+    --panel-width: min(90%, #{rem(1200)});
+    padding: rem(112) 0;
+    color: #102b52;
+
+    &__title, &__lead, &__badge {
+        width: var(--panel-width);
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    &__title {
+        font-size: rem(59);
+        letter-spacing: .06em;
+    }
+
+    &__lead {
+        margin-block: rem(39) rem(55.2);
+        font-size: rem(23);
+        line-height: 1.4;
+    }
+
+    &__note {
+        width: var(--panel-width);
+        margin: rem(20) auto 0;
+        font-size: rem(12);
+        line-height: rem(27);
+        letter-spacing: .06rem;
+    }
+
+    &__badge {
+        width: fit-content;
+        margin-block: rem(69.2) rem(-28);
+        padding: rem(7) rem(32);
+        border-radius: 3em;
+        background: #a48943;
+        color: #fff;
+        font: rem(24) "Hiragino Mincho ProN", "Yu Mincho", serif;
+    }
+
+    mark {
+        background: #133860;
+        color: #fff;
+        box-decoration-break: clone;
+        padding-inline: .2em;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+
+    &--scenarios {
+        background: #f5f7fb url("../images/plus-scenarios-bg-pc.webp") center bottom / 100% auto no-repeat;
+    }
+
+    &--comparison {
+        background: #f7f9fb;
+    }
+
+    &--questions {
+        background: #ebeff5;
+    }
+
+    &--comparison &__title {
+        color: #83641b;
+    }
+
+    &--properties {
+        background: #00305d;
+        color: #fff;
+    }
+
+    &--value, &--faq {
+        background: #f5f3ef;
+    }
+
+    &--value &__title {
+        font-size: rem(70);
+
+        small {
+            font-size: rem(33);
+        }
+    }
+
+    &--company {
+        padding-top: rem(30);
+        background: linear-gradient(to bottom, rgb(255 255 255 / 72%) 90%, transparent 90%);
+    }
+
+    @include pc {
+        &--scenarios {
+            padding-bottom: rem(97);
+        }
+
+        &--comparison {
+            padding: rem(67.2) 0 rem(80);
+        }
+
+        &--properties {
+            padding-bottom: rem(84.8);
+        }
+
+        &--questions {
+            padding-block: rem(106) rem(145);
+        }
+
+        &--value {
+            padding-block: rem(113.6) rem(60.8);
+        }
+
+        &--message {
+            padding-block: rem(132.8) rem(54.4);
+        }
+
+        &--company {
+            padding-block: rem(60) rem(125);
+        }
+
+        &--faq {
+            padding-block: rem(90) rem(99.2);
+        }
+
+        &--legal {
+            padding-block: rem(100.8) rem(99.4);
+        }
+    }
+
+    @include sp {
+        padding-block: rem(56);
+
+        &__title {
+            font-size: rem(43);
+        }
+
+        &--scenarios {
+            padding-block: rem(98) rem(77);
+            background-image: url("../images/plus-scenarios-bg-sp.webp");
+        }
+
+        &--comparison {
+            --comparison-section-background: #ebeff5;
+            padding-top: rem(99);
+            padding-bottom: rem(104);
+            background-color: var(--comparison-section-background);
+        }
+
+        &--properties {
+            padding-block: rem(112) rem(164.8);
+        }
+
+        &--comparison &__lead {
+            max-width: rem(625);
+            margin-block: rem(42) rem(56);
+            font-size: rem(28);
+            line-height: rem(46);
+            letter-spacing: .18rem;
+            color: #222222;
+        }
+
+        &--scenarios &__lead {
+            max-width: rem(630);
+            color: #222222;
+            font-size: rem(28);
+            line-height: rem(42);
+            letter-spacing: .18rem;
+        }
+
+        &--value {
+            padding-block: rem(86.4) rem(72);
+        }
+
+        &--message {
+            padding-block: rem(76) rem(124.8);
+        }
+
+        &--faq {
+            padding-block: rem(92) rem(88);
+        }
+
+        &--company {
+            padding-top: rem(59);
+            background: rgb(255 255 255 / 80%);
+        }
+
+        &--legal {
+            padding-block: rem(107) rem(120);
+        }
+
+        &__lead {
+            font-size: rem(27);
+        }
+
+        &__badge {
+            margin-block: rem(56.4) rem(-28);
+            padding: rem(15) rem(40);
+        }
+    }
+}
+
+.message-company {
+    background: #f5f7fb url("../images/plus-message-company-pc.webp") center bottom / 100% auto no-repeat;
+
+    @include pc {
+        background-position: center top -3vw;
+    }
+
+    @include sp {
+        padding-bottom: rem(100);
+        background-image: url("../images/plus-message-company-sp.webp");
+    }
+}
+
+.scenario-grid, .property-grid, .faq-grid {
+    width: var(--panel-width);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(38);
+    margin: rem(93) auto 0;
+
+    article {
+        min-width: 0;
+        background: #fff;
+    }
+
+    img {
+        width: 100%;
+    }
+
+    @include sp {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

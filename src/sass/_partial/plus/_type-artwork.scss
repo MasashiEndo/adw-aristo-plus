@@ -1,0 +1,294 @@
+@use '../base' as *;
+
+[data-type-artwork] > .type-artwork__image {
+    display: inline-block;
+    width: var(--type-artwork-width, auto);
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+
+    > img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+// The colored bands sit behind the transparent text and scale with it.
+[data-type-artwork] > .type-artwork__decorated {
+    position: relative;
+
+    > img {
+        position: relative;
+    }
+}
+
+.type-artwork__band {
+    position: absolute;
+    top: var(--artwork-y);
+    left: var(--artwork-x);
+    width: var(--artwork-w);
+    height: var(--artwork-h);
+    background: #193c68;
+    transform: translate(-50%, -50%);
+
+    &--pill {
+        border-radius: 100px;
+    }
+}
+
+[data-type-artwork="solution-heading"] {
+    > [data-artwork-device="pc"] > .solution__bubble {
+        width: 22.787%;
+        margin: 0 auto 1.323%;
+    }
+
+    > [data-artwork-device="sp"] > .solution__bubble {
+        width: 35.276%;
+        margin: 0 auto .157%;
+    }
+}
+
+[data-type-artwork="value-heading"] {
+    padding-top: rem(11);
+}
+
+.fv__intro[data-type-artwork] {
+    .type-artwork__image {
+        display: block;
+        position: relative;
+    }
+
+    &::after {
+        position: absolute;
+        height: 1px;
+        background: currentColor;
+        content: '';
+    }
+}
+
+.fv__ttl[data-type-artwork] > .type-artwork__image {
+    display: block;
+}
+
+.fv__company [data-type-artwork] > .type-artwork__image {
+    vertical-align: top;
+}
+
+@include pc {
+    [data-type-artwork] > :is(.type-artwork__image, .type-artwork__fallback)[data-artwork-device="sp"] {
+        display: none;
+    }
+
+    @each $slot, $width in (
+        fv-title: 633,
+        fv-credential-company: 459,
+        fv-intro: 642,
+        cta-lead: 818,
+        cta-heading: 776,
+        issues-heading: 721,
+        solution-heading: 983,
+        solution-lead: 893,
+        solution-product: 498,
+        purchase-building: 52,
+        purchase-floor: 73,
+        purchase-unit: 75,
+        reason-heading: 659,
+        reason-1-heading: 452,
+        reason-2-heading: 617,
+        reason-3-heading: 485,
+        reason-4-heading: 381,
+        scenarios-heading: 766,
+        scenario-business: 231,
+        scenario-office: 422,
+        scenario-succession: 443,
+        scenario-inflation: 219,
+        comparison-heading: 681,
+        properties-heading: 780,
+        properties-badge: 417,
+        property-jimbocho-photo-date: 99,
+        property-jimbocho-name: 290,
+        property-jimbocho-location: 189,
+        property-jimbocho-intro: 309,
+        property-kitaaoyama-photo-date: 173,
+        property-kitaaoyama-name: 291,
+        property-kitaaoyama-location: 124,
+        property-kitaaoyama-intro: 258,
+        property-ningyocho-photo-date: 342,
+        property-ningyocho-name: 351,
+        property-ningyocho-location: 188,
+        property-ningyocho-intro: 278,
+        questions-heading: 563,
+        questions-lead: 708,
+        questions-checklist: 1197,
+        question-1-heading: 625,
+        question-1-number: 64,
+        question-2-heading: 716,
+        question-2-number: 66,
+        question-3-heading: 834,
+        question-3-number: 66,
+        value-heading: 952,
+        value-1-number: 116,
+        value-1-heading: 643,
+        value-1-callout: 141,
+        value-2-number: 118,
+        value-2-heading: 574,
+        value-2-callout: 141,
+        value-3-number: 118,
+        value-3-heading: 476,
+        value-3-callout: 141,
+        message-heading: 752,
+        message-signature: 227,
+        company-heading: 363,
+        faq-heading: 387,
+    ) {
+        [data-type-artwork='#{$slot}'] {
+            --type-artwork-width: #{rem($width)};
+        }
+    }
+
+    .fv__intro[data-type-artwork] {
+        box-sizing: border-box;
+        width: rem(684);
+        padding: rem(24) rem(42) rem(25) 0;
+
+        &::after {
+            top: rem(37);
+            left: 55.5%;
+            right: 7.3%;
+        }
+    }
+
+    .fv__company:has([data-type-artwork]) {
+        padding-bottom: rem(24);
+
+        &::before, &::after {
+            height: rem(115);
+            background-size: contain;
+        }
+
+        .fv__stars {
+            margin-bottom: rem(10);
+            letter-spacing: .34em;
+        }
+    }
+
+    .fv__ttl[data-type-artwork] {
+        margin-block: rem(34) rem(38);
+    }
+}
+
+@include sp {
+    [data-type-artwork] > :is(.type-artwork__image, .type-artwork__fallback)[data-artwork-device="pc"] {
+        display: none;
+    }
+
+    @each $slot, $width in (
+        fv-title: 687,
+        fv-intro: 497,
+        fv-credential-founded: 128,
+        fv-credential-listed: 146,
+        cta-lead: 547,
+        cta-heading: 554,
+        issues-heading: 658,
+        solution-heading: 635,
+        solution-lead: 622,
+        solution-product: 557,
+        purchase-building: 66,
+        purchase-floor: 94,
+        purchase-unit: 109,
+        reason-heading: 546,
+        reason-1-heading: 470,
+        reason-2-heading: 540,
+        reason-3-heading: 551,
+        reason-4-heading: 443,
+        scenarios-heading: 640,
+        scenario-business: 317,
+        scenario-office: 581,
+        scenario-succession: 402,
+        scenario-inflation: 300,
+        comparison-heading: 594,
+        properties-heading: 624,
+        properties-badge: 515,
+        questions-heading: 348,
+        questions-lead: 537,
+        questions-checklist: 661,
+        question-1-heading: 407,
+        question-1-number: 60,
+        question-2-heading: 445,
+        question-2-number: 62,
+        question-3-heading: 364,
+        question-3-number: 62,
+        value-heading: 552,
+        value-1-number: 176,
+        value-1-heading: 651,
+        value-1-callout: 147,
+        value-2-number: 179,
+        value-2-heading: 623,
+        value-2-callout: 147,
+        value-3-number: 179,
+        value-3-heading: 623,
+        value-3-callout: 147,
+        message-heading: 751,
+        message-signature: 369,
+        company-heading: 470,
+        faq-heading: 401,
+    ) {
+        [data-type-artwork='#{$slot}'] {
+            --type-artwork-width: #{rem($width)};
+        }
+    }
+
+    .fv__intro[data-type-artwork] {
+        padding: rem(23) rem(28) rem(23);
+
+        &::after {
+            top: rem(115);
+            left: 16.3%;
+            right: 16.3%;
+        }
+
+        .type-artwork__image {
+            margin-inline: auto;
+        }
+    }
+
+    .issues__inner > div > p {
+        font-size: rem(28);
+    }
+
+    .questions-layout > .questions-layout__magnifier {
+        display: block;
+        top: rem(104);
+        right: rem(16);
+        width: rem(150);
+        z-index: 1;
+    }
+
+    .questions-layout > [data-type-artwork="questions-checklist"] {
+        padding-block: 0;
+        background: none;
+    }
+
+    .fv__credentials .fv__company:has([data-type-artwork]) {
+        &::before, &::after {
+            bottom: rem(-1);
+            width: rem(52);
+            height: rem(130);
+            background-size: 100% 100%;
+        }
+
+        .fv__stars {
+            margin-bottom: rem(15);
+            letter-spacing: .34em;
+        }
+    }
+
+    .fv__ttl[data-type-artwork] {
+        margin: rem(50) rem(16) rem(13);
+
+        > .type-artwork__image {
+            margin-inline: auto;
+        }
+    }
+}

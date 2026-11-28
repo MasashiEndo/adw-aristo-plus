@@ -1,0 +1,76 @@
+@use 'base'as *;
+
+/*==============================================================================
+Header
+============================================================================= */
+@include sp {
+    .header {
+        height: rem(100);
+
+        &--bg {
+            background: #fff;
+        }
+
+        &__inner {
+            width: rem(690);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        &__logo {
+            width: rem(189);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__btn {
+            width: rem(370);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+    }
+}
+
+@include pc {
+    .header {
+        height: rem(100);
+
+        &--bg {
+            background: #fff;
+        }
+
+        &__inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-left: rem(28);
+        }
+
+        &__logo {
+            width: rem(189);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__btn {
+            width: rem(276);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+    }
+}

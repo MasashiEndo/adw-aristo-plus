@@ -1,0 +1,486 @@
+@use 'base'as *;
+
+/*==============================================================================
+Merit
+============================================================================= */
+@include sp {
+    .merit {
+        &--bg {
+            background-image: url(../images/merit_bg-sp.webp), linear-gradient(135deg, #38669f, #2c3f5e);
+            background-repeat: no-repeat, no-repeat;
+            background-position: top center, top;
+            background-size: rem(750) auto, 100% 100%;
+        }
+
+        &__separator {
+            width: rem(610);
+            margin: 0 auto;
+            pointer-events: none;
+            user-select: none;
+
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+        }
+
+        &__inner {
+            width: rem(690);
+            padding-top: rem(75);
+            padding-bottom: rem(113);
+        }
+
+        &__title {
+            width: rem(643.5);
+            margin: 0 auto;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__diagram {
+            width: rem(690);
+            margin: rem(48) auto 0;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__example-title {
+            width: rem(575);
+            margin: rem(82) auto 0;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__example {
+            width: rem(610);
+            margin: rem(58) auto 0;
+            border-radius: rem(8);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        &__example-img {
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+        }
+
+        &__example-right {
+            background-color: #0e2143;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: rem(30) 0;
+
+            &-inner {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: rem(545);
+                gap: rem(37);
+            }
+
+            picture {
+                width: rem(545);
+
+                img {
+                    width: 100%;
+                    height: auto;
+                    display: block;
+                }
+            }
+
+            p {
+                width: rem(545);
+                font-size: rem(22);
+                line-height: rem(29);
+                letter-spacing: 0.06em;
+                color: #ffffff;
+                font-family: 'Noto Sans JP', sans-serif;
+                font-weight: 500;
+            }
+        }
+
+        &__example-note {
+            margin-top: rem(28);
+            font-size: rem(22);
+            line-height: rem(26);
+            letter-spacing: 0.06em;
+            color: #ffffff;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 500;
+        }
+
+        &__screening {
+            margin-top: rem(108);
+            background-color: #ffffff;
+        }
+
+        &__screening-band {
+            background: linear-gradient(90deg, #2357ea, #034fb1);
+            height: rem(182);
+            margin-left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0 0 rem(30) 0;
+
+            img {
+                width: rem(452.5);
+                height: auto;
+            }
+        }
+
+        &__screening-inner {
+            width: rem(610);
+            margin: 0 auto;
+            padding-bottom: rem(65);
+        }
+
+        &__screening-txt {
+            margin-top: rem(31);
+            font-size: rem(28);
+            line-height: rem(50);
+            letter-spacing: 0.06em;
+            color: #0e264f;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 500;
+        }
+
+        &__div4-title {
+            width: rem(610);
+            margin: rem(54) auto 0;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__div4 {
+            width: rem(613);
+            margin: rem(45) auto 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: rem(17);
+            row-gap: rem(26);
+        }
+
+        &__div4-img {
+            img {
+                width: rem(253);
+                height: auto;
+                display: block;
+            }
+        }
+
+        &__div4-card {
+            box-sizing: border-box;
+            height: rem(230);
+            background-color: #0e2143;
+            border-radius: 0 0 rem(30) 0;
+            margin-top: rem(-35);
+            padding-left: rem(3);
+            padding-bottom: rem(39);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        &__div4-item:last-child &__div4-card {
+            padding-bottom: rem(35.2);
+        }
+
+        &__div4-role {
+            height: rem(95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: rem(24);
+            line-height: rem(32);
+            letter-spacing: 0.06em;
+            color: #ffffff;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        &__div4-roles {
+            height: rem(95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: rem(3.2);
+
+            .merit__div4-role {
+                height: auto;
+                line-height: rem(30);
+            }
+        }
+
+        &__div4-item:last-child .merit__div4-roles .merit__div4-role {
+            font-size: rem(22);
+            line-height: rem(28);
+            letter-spacing: 0.02em;
+        }
+
+        &__div4-name {
+            margin-top: rem(15);
+            font-size: rem(36);
+            letter-spacing: 0.06em;
+            color: #ffffff;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 500;
+            text-align: center;
+        }
+    }
+}
+
+@include pc {
+    .merit {
+        &--bg {
+            background-image: url(../images/merit_bg.webp), linear-gradient(135deg, #38669f, #2c3f5e);
+            background-repeat: no-repeat, no-repeat;
+            background-position: calc(50% - rem(44)) top, top;
+            background-size: rem(1068) auto, 100% 100%;
+        }
+
+        &__separator {
+            width: rem(988);
+            margin: 0 auto;
+            pointer-events: none;
+            user-select: none;
+
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+        }
+
+        &__inner {
+            padding-top: rem(70);
+            padding-bottom: rem(101);
+        }
+
+        &__title {
+            width: rem(803);
+            margin: 0 auto;
+            padding-left: rem(10);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__diagram {
+            width: rem(1126);
+            margin: rem(36) auto 0;
+
+            img {
+                width: rem(1126);
+                height: auto;
+                padding-left: rem(10);
+            }
+        }
+
+        &__example-title {
+            width: rem(855.5);
+            margin: rem(97) auto 0;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__example {
+            margin-top: rem(63);
+            display: flex;
+            border-radius: rem(8);
+            overflow: hidden;
+        }
+
+        &__example-img {
+            width: rem(491);
+            flex-shrink: 0;
+
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+        }
+
+        &__example-right {
+            width: rem(709);
+            flex: 1;
+            background-color: #0e2143;
+            display: flex;
+            align-items: center;
+            padding: rem(30) 0 rem(30) rem(83);
+
+            &-inner {
+                display: flex;
+                flex-direction: column;
+                width: rem(530);
+                gap: rem(52);
+                padding-top: rem(36);
+            }
+
+            picture {
+                width: rem(446);
+
+                img {
+                    width: 100%;
+                    height: auto;
+                    display: block;
+                }
+            }
+
+            p {
+                width: 100%;
+                font-size: rem(12);
+                line-height: rem(20);
+                letter-spacing: 0.06em;
+                color: #ffffff;
+                font-family: 'Noto Sans JP', sans-serif;
+                font-weight: 500;
+            }
+        }
+
+        &__example-note {
+            width: rem(1200);
+            margin: rem(20) auto 0;
+            font-size: rem(12);
+            line-height: rem(26);
+            letter-spacing: 0.06em;
+            color: #ffffff;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 500;
+        }
+
+        &__screening {
+            margin-top: rem(98);
+            background-color: #ffffff;
+        }
+
+        &__screening-band {
+            background: linear-gradient(90deg, #2357ea, #034fb1);
+            height: rem(92);
+            display: flex;
+            align-items: center;
+            border-radius: 0 0 rem(30) 0;
+
+            img {
+                margin-left: rem(50);
+                width: rem(695.5);
+                height: auto;
+            }
+        }
+
+        &__screening-inner {
+            width: rem(1100);
+            margin: 0 auto;
+            padding-top: rem(20);
+            padding-bottom: rem(64);
+        }
+
+        &__screening-txt {
+            font-size: rem(18);
+            line-height: rem(33.97);
+            letter-spacing: 0.06em;
+            color: #0e264f;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 500;
+        }
+
+        &__div4-title {
+            margin-top: rem(43);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        &__div4 {
+            width: rem(1029);
+            margin: rem(37) auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, rem(249));
+            gap: rem(11);
+        }
+
+        &__div4-img {
+            img {
+                width: rem(210);
+                height: auto;
+                display: block;
+            }
+        }
+
+        &__div4-card {
+            background-color: #0e2143;
+            border-radius: 0 0 rem(30) 0;
+            margin-top: rem(-26);
+            margin-left: rem(3);
+            padding-top: rem(40);
+            padding-bottom: rem(34);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        &__div4-item:last-child &__div4-card {
+            padding-bottom: rem(35.2);
+        }
+
+        &__div4-role {
+            font-size: rem(14);
+            line-height: rem(20.97);
+            letter-spacing: 0.04em;
+            color: #ffffff;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 500;
+            height: rem(50);
+            overflow: hidden;
+            text-align: center;
+            align-self: stretch;
+        }
+
+        &__div4-item:last-child &__div4-role {
+            font-size: rem(13.5);
+            line-height: rem(20.5);
+            letter-spacing: 0.02em;
+        }
+
+        &__div4-name {
+            margin-top: rem(11);
+            font-size: rem(26);
+            line-height: rem(20.97);
+            letter-spacing: 0.06em;
+            color: #ffffff;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 500;
+            text-align: center;
+        }
+    }
+}

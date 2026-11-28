@@ -1,0 +1,409 @@
+/*==============================================================================
+Root wrapper
+============================================================================= */
+#aristo-lp-cv {
+  position: static;
+  font-size: calc(100vw * 16 / 750);
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+#aristo-lp-cv *,
+#aristo-lp-cv *::before,
+#aristo-lp-cv *::after {
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 768px) {
+  #aristo-lp-cv {
+    font-size: calc(100vw * 16 / 1440);
+  }
+}
+
+@media screen and (min-width: 2001px) {
+  #aristo-lp-cv {
+    font-size: 16px;
+  }
+}
+
+/*==============================================================================
+Responsive（pc-only / sp-only）
+============================================================================= */
+@media screen and (max-width: 767px) {
+  #aristo-lp-cv .pc-only {
+    display: none;
+  }
+
+  #aristo-lp-cv .sp-only {
+    display: block;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  #aristo-lp-cv .pc-only {
+    display: block;
+  }
+
+  #aristo-lp-cv .sp-only {
+    display: none;
+  }
+}
+
+/*==============================================================================
+CV sidebar（PC：右端追従）
+============================================================================= */
+#aristo-lp-cv .cv-sidebar {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 80;
+  -webkit-transform: translateY(-50%);
+          transform: translateY(-50%);
+  width: min(109px, calc(100vw * 109 / 1322));
+  margin: 0;
+  padding: 0;
+  -webkit-transition: opacity 0.7s ease, visibility 0.7s ease, -webkit-transform 0.7s ease;
+  transition: opacity 0.7s ease, visibility 0.7s ease, -webkit-transform 0.7s ease;
+  transition: opacity 0.7s ease, visibility 0.7s ease, transform 0.7s ease;
+  transition: opacity 0.7s ease, visibility 0.7s ease, transform 0.7s ease, -webkit-transform 0.7s ease;
+}
+
+#aristo-lp-cv .cv-sidebar.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-transform: translateY(-50%) translateX(100%);
+          transform: translateY(-50%) translateX(100%);
+}
+
+#aristo-lp-cv .cv-sidebar__list {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#aristo-lp-cv .cv-sidebar__item {
+  margin: 0;
+  padding: 0;
+}
+
+#aristo-lp-cv .cv-sidebar__item--phone {
+  overflow: hidden;
+  border-radius: 10px 0 0 10px;
+  background: #333;
+}
+
+#aristo-lp-cv .cv-sidebar__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  background: #808080;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-family: Arial, 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+}
+
+#aristo-lp-cv .cv-sidebar__fallback-label {
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+#aristo-lp-cv .cv-sidebar__fallback-number {
+  font-size: 18px;
+  line-height: 1;
+}
+
+#aristo-lp-cv .cv-sidebar__fallback:hover {
+  background: #666;
+}
+
+#aristo-lp-cv .cv-sidebar__link {
+  display: block;
+  line-height: 0;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+#aristo-lp-cv .cv-sidebar__link:hover,
+#aristo-lp-cv .cv-sidebar__link:focus-visible {
+  opacity: 1;
+}
+
+#aristo-lp-cv .cv-sidebar__link:hover .cv-sidebar__img,
+#aristo-lp-cv .cv-sidebar__link:focus-visible .cv-sidebar__img {
+  -webkit-filter: brightness(1.15) drop-shadow(0 0 0.375em rgba(255, 255, 255, 0.75));
+          filter: brightness(1.15) drop-shadow(0 0 0.375em rgba(255, 255, 255, 0.75));
+}
+
+#aristo-lp-cv .cv-sidebar__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  -webkit-transition: -webkit-filter 0.3s ease;
+  transition: -webkit-filter 0.3s ease;
+  transition: filter 0.3s ease;
+  transition: filter 0.3s ease, -webkit-filter 0.3s ease;
+}
+
+@media screen and (768px <= width < 1322px) {
+  #aristo-lp-cv .cv-sidebar__list {
+    gap: clamp(6px, calc(100vw * 10 / 1322), 10px);
+  }
+
+  #aristo-lp-cv .cv-sidebar__fallback-label {
+    font-size: clamp(9px, calc(100vw * 12 / 1322), 12px);
+  }
+
+  #aristo-lp-cv .cv-sidebar__fallback-number {
+    font-size: clamp(12px, calc(100vw * 18 / 1322), 18px);
+  }
+}
+
+/*==============================================================================
+Fixed footer（SP：下部CVボタン）
+============================================================================= */
+#aristo-lp-cv .fixed-footer {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  -webkit-transition: opacity 0.7s ease, visibility 0.7s ease, -webkit-transform 0.7s ease;
+  transition: opacity 0.7s ease, visibility 0.7s ease, -webkit-transform 0.7s ease;
+  transition: opacity 0.7s ease, visibility 0.7s ease, transform 0.7s ease;
+  transition: opacity 0.7s ease, visibility 0.7s ease, transform 0.7s ease, -webkit-transform 0.7s ease;
+}
+
+#aristo-lp-cv .fixed-footer.is-fixed {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 80;
+  -webkit-box-shadow: 0 -0.375em 0.625em 0 rgba(0, 0, 0, 0.15);
+          box-shadow: 0 -0.375em 0.625em 0 rgba(0, 0, 0, 0.15);
+}
+
+#aristo-lp-cv .fixed-footer.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-transform: translateY(100%);
+          transform: translateY(100%);
+  -webkit-box-shadow: none;
+          box-shadow: none;
+}
+
+#aristo-lp-cv .fixed-footer__inner {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  min-height: 9.875em;
+  margin: 0 auto;
+  padding: 0.875em 1.875em;
+  width: 100%;
+  max-width: 43.125em;
+}
+
+#aristo-lp-cv .fixed-footer__list {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 0.75em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#aristo-lp-cv .fixed-footer__item {
+  margin: 0;
+  padding: 0;
+}
+
+#aristo-lp-cv .fixed-footer__link {
+  display: block;
+  line-height: 0;
+  width: 13.875em;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+#aristo-lp-cv .fixed-footer__link--phone {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+#aristo-lp-cv .cv-phone {
+  position: absolute;
+  right: 1.875em;
+  bottom: calc(100% + 2.75em);
+  left: 1.875em;
+  color: #fff;
+  font-family: 'Noto Serif JP', 'Yu Mincho', serif;
+}
+
+#aristo-lp-cv .cv-phone[hidden] {
+  display: none;
+}
+
+#aristo-lp-cv .cv-phone::after {
+  position: absolute;
+  right: 6.25em;
+  bottom: -1.25em;
+  width: 0;
+  height: 0;
+  border-top: 1.375em solid #083667;
+  border-right: 0.75em solid transparent;
+  border-left: 0.75em solid transparent;
+  content: '';
+}
+
+#aristo-lp-cv .cv-phone__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3.5em 2.75em;
+  max-height: calc(100dvh - 17em);
+  overflow-y: auto;
+  background: #083667;
+  box-shadow: 0 0.5em 1em rgba(0, 0, 0, 0.2);
+}
+
+#aristo-lp-cv .cv-phone__primary,
+#aristo-lp-cv .cv-phone__fallback {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25em;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 0.2em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#aristo-lp-cv .cv-phone__primary {
+  width: 100%;
+  padding: 0.2em 0.1em;
+  font-size: 3.25em;
+  line-height: 1.4;
+}
+
+#aristo-lp-cv .cv-phone__label {
+  font-size: 0.5em;
+}
+
+#aristo-lp-cv .cv-phone__primary rt {
+  font-size: 0.38em;
+  letter-spacing: 0.15em;
+}
+
+#aristo-lp-cv .cv-phone__hours {
+  margin: 1em 0 1.75em;
+  font-size: 1.25em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+#aristo-lp-cv .cv-phone__fallback {
+  padding: 0.2em 0.65em;
+  font-size: 2.375em;
+  line-height: 1.2;
+}
+
+#aristo-lp-cv .cv-phone__fallback-label {
+  font-size: 0.6em;
+  font-weight: 700;
+}
+
+#aristo-lp-cv .cv-phone__close {
+  position: absolute;
+  top: -5.125em;
+  right: 0;
+  width: 4em;
+  height: 4em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+#aristo-lp-cv .cv-phone__close::before,
+#aristo-lp-cv .cv-phone__close::after {
+  position: absolute;
+  top: 50%;
+  left: 28%;
+  width: 44%;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+  content: '';
+}
+
+#aristo-lp-cv .cv-phone__close::after {
+  transform: rotate(-45deg);
+}
+
+#aristo-lp-cv .cv-phone a:focus-visible,
+#aristo-lp-cv .cv-phone__close:focus-visible,
+#aristo-lp-cv .fixed-footer__link--phone:focus-visible,
+#aristo-lp-cv .cv-sidebar__fallback:focus-visible {
+  outline: 2px solid #e79314;
+  outline-offset: 3px;
+}
+
+#aristo-lp-cv .fixed-footer__img {
+  display: block;
+  width: 13.875em;
+  height: auto;
+  max-width: none;
+}
+
+/*
+  SP 固定フッター表示時のみ body に padding-bottom を付与（cv.js が高さを CSS 変数で設定）
+  ※ 配置先コンテンツが隠れないための最小限の干渉
+*/
+@media screen and (max-width: 767px) {
+  body.is-aristo-lp-cv-footer-visible {
+    padding-bottom: var(--aristo-lp-cv-footer-height, 158px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #aristo-lp-cv .cv-sidebar,
+  #aristo-lp-cv .fixed-footer {
+    transition: none;
+  }
+}

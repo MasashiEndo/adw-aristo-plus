@@ -1,0 +1,97 @@
+@use 'base'as *;
+
+/*==============================================================================
+Sticky CTA（SP: 下部固定 / PC: サイド固定）
+============================================================================= */
+@include sp {
+    .sticky-cta {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 100;
+        display: flex;
+        width: 100%;
+        height: rem(140);
+        background-color: #ffffff;
+        box-shadow: 0 rem(-10) rem(10) 0 rgba(0, 0, 0, 0.16);
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(100%);
+        transition:
+            opacity 0.4s ease,
+            transform 0.4s ease,
+            visibility 0s linear 0.4s;
+
+        &--visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+            transition:
+                opacity 0.4s ease,
+                transform 0.4s ease,
+                visibility 0s linear 0s;
+        }
+
+        &__btn {
+            display: block;
+            width: rem(610);
+
+            &:hover {
+                opacity: 1;
+
+                img {
+                    filter: brightness(1.1);
+                }
+            }
+
+            img {
+                width: 100%;
+                height: auto;
+                transition: filter 0.3s ease;
+            }
+        }
+    }
+}
+
+@include pc {
+    .sticky-cta {
+        position: fixed;
+        top: 50%;
+        right: 0;
+        z-index: 100;
+        transform: translateY(-50%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+
+        &--visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        &__btn {
+            display: block;
+            width: rem(109);
+
+            &:hover {
+                opacity: 1;
+
+                img {
+                    filter: brightness(1.1);
+                }
+            }
+
+            img {
+                width: 100%;
+                height: auto;
+                transition: filter 0.3s ease;
+            }
+        }
+    }
+}

@@ -1,0 +1,47 @@
+---
+description: CSS class / ID naming (BEM). Apply when writing or editing HTML, SCSS, or JS in this project.
+globs: src/**/*.{html,scss,js}
+alwaysApply: false
+---
+
+# Class / ID 命名規約（BEM）
+
+## 基本
+
+- kebab-case、英数字、先頭はアルファベット
+- **Block**: セクション名（`header`, `fv`, `cta`, `concept` 等）— ブロック名はデザイン上のセクション名に合わせる（`fv` を `hero` 等に変えない）
+- **Element**: `block__element`（例: `fv__ttl`, `cta__list`）
+- **Modifier**: `block--modifier`, `block__element--modifier`（例: `cta--building`, `cta__item--consult`）
+- ID は原則使わない（アンカー・JSトリガー・クライアント指定のみ）
+
+## この LP の Block 名
+
+`header`, `fv`, `cta`, `concept`, `about`, `movie`, `property`, `comparison`, `checklist`, `reason`, `voice`, `message`, `company`, `history`, `faq`, `legal`, `footer`
+
+## 推奨 Element 名
+
+| 用途 | 命名 |
+|------|------|
+| 内側ラッパー | `__inner`（`--inner` は Modifier ではない） |
+| タイトル | `__ttl` |
+| リード | `__lead` |
+| テキスト | `__txt` |
+| 注釈 | `__note` |
+| リスト | `__list` / `__item` |
+| ボタン | `__btn` |
+| 電話ブロック | `__tel` |
+
+## CTA 修飾
+
+- ビル背景: `cta cta--bg cta--building`
+- 紺背景: `cta cta--bg cta--navy`
+
+## 状態 Modifier（例: header）
+
+- `header--open`, `header--scrolled`（`is-open` 形式は使わない）
+
+## 禁止・注意
+
+- Element に `--` を使わない（`block--inner` → `block__inner`）
+- 二重 Element 風（`block__tel-label`）→ Modifier（`block__label--tel`）
+- 意味のない名前（`box01`, `item02`）

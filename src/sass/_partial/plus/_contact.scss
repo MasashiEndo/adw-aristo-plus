@@ -1,0 +1,200 @@
+@use '../base' as *;
+
+.cta {
+    padding: rem(48) rem(36);
+    background: #e8eff4;
+
+    &__inner {
+        max-width: rem(1000);
+        margin-inline: auto;
+        background: #fff;
+        text-align: center;
+    }
+
+    &__lead {
+        padding: rem(14) rem(20);
+        background: linear-gradient(90deg, #213e66, #06214c);
+        color: #fff;
+        font-size: rem(24);
+    }
+
+    &__ttl {
+        padding: rem(32) rem(20) rem(37.6);
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: rem(38);
+        line-height: 1.35;
+    }
+
+    &__sub {
+        display: block;
+        font-size: rem(23);
+    }
+
+    &__actions, &__contact {
+        margin-inline: rem(55);
+    }
+
+    &__actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: rem(30);
+    }
+
+    &__label, &__contact-label {
+        color: #222;
+        font-weight: 500;
+    }
+
+    &__label {
+        display: grid;
+        place-items: center;
+        min-height: rem(36);
+        margin: 0 0 rem(9);
+        background: #e4e7e9;
+        font-size: rem(18);
+    }
+
+    &__btn, &__phone {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+        transition: opacity .2s ease;
+
+        &:hover { opacity: .8; }
+    }
+
+    &__btn img, &__phone > img {
+        width: 100%;
+        height: auto;
+        vertical-align: top;
+    }
+
+    &__contact {
+        display: flex;
+        align-items: end;
+        justify-content: center;
+        gap: rem(13);
+        padding-block: rem(17) rem(25);
+        color: #222;
+    }
+
+    &__contact-label, &__hours {
+        margin: 0 0 rem(6);
+        white-space: nowrap;
+        line-height: 1.2;
+    }
+
+    &__contact-label { font-size: rem(20); }
+    &__hours { font-size: rem(12); }
+}
+
+@include pc {
+    .cta__phone .header-phone {
+        display: flex;
+
+        &__icon { width: rem(46); height: auto; }
+        &__labels { font-size: rem(12); }
+        &__number { font-size: rem(41); }
+    }
+}
+
+@include sp {
+    .cta {
+        padding-inline: rem(36);
+
+        &__lead {
+            padding: rem(24.96) rem(20);
+        }
+
+        &__actions, &__contact { margin-inline: rem(34); }
+
+        &__actions {
+            grid-template-columns: minmax(0, 1fr);
+            gap: rem(29);
+        }
+
+        &__label, &__contact-label {
+            min-height: rem(44);
+            margin: 0;
+            background: #e4e7e9;
+            font-size: rem(29);
+            line-height: 1.2;
+        }
+
+        &__label { margin-bottom: rem(8); }
+
+        &__contact {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: rem(8);
+            padding-block: rem(23) rem(12);
+        }
+
+        &__contact-label { display: grid; place-items: center; }
+        &__hours { margin: rem(9) 0 0; font-size: rem(24); }
+        &__phone .header-phone { display: none; }
+    }
+
+    .cta--navy { padding-block: rem(99) rem(97.6); }
+
+    section.cta.cta--navy .cta__contact {
+        padding-bottom: rem(50);
+    }
+
+    #plus-contact {
+        padding-top: rem(102);
+    }
+}
+
+.cta--navy {
+    background: linear-gradient(100deg, #1b3e70, #002653);
+
+    .cta__ttl {
+        padding-top: rem(41.6);
+    }
+
+    @include pc {
+        padding-block: rem(48) rem(36.8);
+    }
+}
+
+.cta:not(.cta--navy) {
+    background: #e8eff4 url("../images/plus-cta-city.webp") center / auto 100% repeat-x;
+}
+
+.cta {
+    &__reading {
+        font-size: .48em;
+        letter-spacing: 0;
+    }
+
+    &__sub {
+        letter-spacing: .08em;
+    }
+
+}
+
+.cta:not(.cta--navy) {
+    padding-top: rem(14);
+    padding-bottom: rem(94);
+
+    .fv__note {
+        padding-block: rem(3.2) rem(48);
+        font-size: rem(15);
+        font-weight: 600;
+    }
+}
+
+@include sp {
+    .cta:not(.cta--navy) .fv__note {
+        width: 100%;
+        padding-block: 0;
+        margin-top: rem(-5);
+        margin-bottom: rem(20);
+        margin-left: rem(-7);
+        font-size: rem(20);
+        font-weight: normal;
+        letter-spacing: .2rem;
+    }
+}
+

@@ -1,0 +1,34 @@
+---
+description: HTML のよくあるパターン（picture 要素・loading 属性）
+globs: src/**/*.html
+alwaysApply: false
+---
+
+# HTML パターン集
+
+## `<picture>` 要素
+
+- `<img>` は基本的に `<picture>` で包む
+- SP・PC 両対応プロジェクトで `<source>` による画像切り替えをしやすくするための共通構造
+
+```html
+<picture>
+    <img src="images/section_img-sp.webp" alt="..." width="750" height="400" loading="lazy">
+</picture>
+```
+
+**例外：** SP のみ・PC のみが確定しており、将来的にも切り替えが不要と判断できる場合は `<picture>` を省略してよい。
+
+---
+
+## `loading` 属性
+
+初期表示で見えるかどうかで切り分ける。**プロジェクトによって FV の範囲が変わるため、都度判断する**。
+
+| 位置 | 値 |
+|---|---|
+| ファーストビュー内（header・kv など） | `loading="eager"` |
+| FV より下のセクション | `loading="lazy"` |
+
+- 迷ったときは「スクロールしなくても見えるか」を基準にする
+- FV 付近でも画面外に出る可能性が高い要素は `lazy` でよい

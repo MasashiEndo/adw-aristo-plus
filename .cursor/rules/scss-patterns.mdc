@@ -1,0 +1,152 @@
+---
+description: SCSS のよくあるパターン・レイアウト方針（height/absolute 控えめ）と注意事項
+globs: src/**/*.scss
+alwaysApply: false
+---
+
+# SCSS パターン集
+
+## セクション背景画像の background-size
+
+セクション全体を覆う背景画像には `100% auto` ではなく `100% 100%` を使う。
+
+**理由：**  
+`html { font-size: calc(100vw * 16 / 750); }` による rem スケーリングでは `100vw` にスクロールバー幅や動的ビューポート（モバイルのアドレスバー表示/非表示）が含まれるため、要素の実幅と微妙にズレが生じる。`100% auto` だと背景の縦サイズがこのズレに連動してコンテンツ高さと合わなくなり、セクション下端に隙間が出る。`100% 100%` にすることで常にセクション全体を覆う。
+
+```scss
+// NG: セクション下端に数pxの隙間が出ることがある
+background: url(../images/section_bg.webp) no-repeat top center;
+background-size: 100% auto;
+
+// OK: 常にセクション全体を覆う（数px以内の縦伸びは視覚的に判別不可）
+background: url(../images/section_bg.webp) no-repeat top center;
+background-size: 100% 100%;
+```
+
+**例外：** 背景がオフセット配置（`background-position: center rem(X)` など）で装飾的に使われる場合は `100% auto` のままで問題ない。
+
+---
+
+## CSS 多層背景：上部透明 + 下部カラー
+
+背景の上部だけ透明にして下部からカラーを入れたい場合、`linear-gradient` と `url()` を多層で重ねることで CSS だけで実現できる。
+
+```scss
+// 上 rem(85) は透明、それ以降は #e8faff
+// 画像は rem(85) の位置から配置
+&__inner {
+    background-image:
+        url(../images/section_bg.webp),
+        linear-gradient(to bottom, transparent rem(85), #e8faff rem(85));
+    background-repeat: no-repeat, no-repeat;
+    background-position: center rem(85), top;
+    background-size: 100% auto, 100% 100%;
+}
+```
+
+CSS の多層背景は先に書いた方が上レイヤーになる。画像の透明部分から下のグラデーションが透えて見える仕組み。
+
+---
+
+## グローバル `p` の上書き
+
+`base.scss` で `p { font-size: rem(16) }` が効く。セクション内の `<p>` は `.xxx__txt` 等のクラスで **font-size / line-height / letter-spacing を明示** する。
+
+---
+
+## 行間は `line-height` で取る
+
+ブロック間の余白は `margin-bottom` で取る。行間（例: 25.6px）を `margin` で足して再現する方式は使わない。
+
+---
+
+## アコーディオン（grid 0fr → 1fr）
+
+FAQ 等で採用。高さアニメーション＋クリップが安定する。
+
+```scss
+&__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+&--open &__body {
+    grid-template-rows: 1fr;
+}
+
+&__body-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+```
+
+実コンテンツ（パネル・flex 等）は `__body-inner` の子に置く。
+
+---
+
+## マーク＋本文のハングインデント（grid）
+
+●・① 等のマーク行＋折り返し本文に使う。
+
+```scss
+&__heading {
+    display: grid;
+    grid-template-columns: minmax(rem(27), max-content) minmax(0, 1fr);
+    column-gap: rem(8);
+    align-items: start;
+}
+```
+
+段々インデントは親に `padding-left`、子本文にさらに `padding-left` を足す（legal 等）。
+
+---
+
+## レイアウト：`height` と `position: absolute` は控える
+
+全体を通して `height` 固定と `absolute` 配置が増えやすい。**レイアウトの主軸はコンテンツの自然な流れ**に置き、できるだけ使わない。
+
+### 基本方針
+
+| やりたいこと | 優先する手段 |
+|---|---|
+| 横並び・縦並び | `display: flex` / `display: grid` + `gap` |
+| 要素の配置 | `align-items` / `justify-content` / `place-items` |
+| ブロック間の余白 | `margin` / `padding` / `gap`（固定 `height` で押し広げない） |
+| 高さの揃え | `align-items: stretch`、grid の行、必要なら `min-height` |
+| オーバーレイ・重ね | まず grid の同一セル重ね（`display: grid; > * { grid-area: 1 / 1; }`）を検討 |
+
+### `height` 固定を避ける理由
+
+- テキスト量・改行・フォント差で内容がはみ出したり余白が空きやすい
+- SP/PC 切り替えや `rem` スケールで破綻しやすい
+- メンテ時に「数値合わせ」が増える
+
+`min-height` は「最低限の見た目の保証」としてのみ使う。セクション全体やテキストブロックの高さを `height` で決め打ちしない。
+
+### `position: absolute` を避ける理由
+
+- 親子の高さ連動が切れ、後から要素を足すと重なり・はみ出しが起きやすい
+- レスポンシブ時に `top` / `right` の微調整が増える
+- ドキュメントフローから外れるため、アクセシビリティ・SEO的にも構造が分かりにくくなる
+
+### 使ってよい例外
+
+装飾・UI の都合で **どうしてもフロー外に出す必要がある場合のみ**：
+
+- 装飾画像のオフセット配置（引用符マーク、はみ出しバッジ等）
+- `position: fixed` / `sticky` のヘッダー・追従ナビ
+- 背景専用レイヤー（`aria-hidden` 等で意味を持たない装飾）
+- アイコンやトグル UI が親の全高に張り付く必要がある場合（その場合も grid/flex で代替できないか先に検討）
+
+### 実装前のチェック
+
+新規セクション・コンポーネントを書くとき：
+
+1. まず **flex / grid だけ** で組めるか試す
+2. `height` を付けようとしたら **`min-height` や `padding` で代替**できないか確認
+3. `absolute` を付けようとしたら **grid 重ね・flex 配置**で代替できないか確認
+4. 既存コードを真似る際も、上記を満たせない理由があるか一度立ち止まる
+
+**既存実装のリファクタは必須ではない。** 以降の新規・修正時に意識する方針メモ。

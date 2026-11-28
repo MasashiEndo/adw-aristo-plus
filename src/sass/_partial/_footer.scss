@@ -1,0 +1,42 @@
+@use 'base'as *;
+
+/*==============================================================================
+Footer
+============================================================================= */
+@include sp {
+    .footer {
+        width: 100%;
+        height: rem(135);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #222222;
+
+        &__txt {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 400;
+            font-size: rem(22);
+            letter-spacing: 0.08em;
+            color: #ffffff;
+        }
+    }
+}
+
+@include pc {
+    .footer {
+        width: 100%;
+        height: rem(100);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #222222;
+
+        &__txt {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 400;
+            font-size: rem(12);
+            letter-spacing: 0.08em;
+            color: #ffffff;
+        }
+    }
+}

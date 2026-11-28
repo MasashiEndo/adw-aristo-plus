@@ -1,0 +1,220 @@
+@use 'base'as *;
+
+/*==============================================================================
+Company
+============================================================================= */
+@include sp {
+    .company {
+        position: relative;
+        background-color: #ffffff;
+        padding-bottom: rem(106);
+
+        &__box {
+            width: rem(690);
+            margin: 0 auto;
+            background-color: #f7f8fa;
+            border-radius: rem(8);
+        }
+
+        &__bg {
+            position: absolute;
+            top: rem(-68);
+            left: 0;
+            z-index: 2;
+
+            img {
+                display: block;
+                width: rem(105);
+                height: auto;
+            }
+        }
+
+        &__content {
+            width: rem(650);
+            margin: 0 auto;
+            padding-top: rem(102);
+            padding-bottom: rem(97);
+        }
+
+        &__title {
+            width: rem(610);
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+
+            img {
+                display: inline-block;
+                width: rem(358.5);
+                height: auto;
+            }
+        }
+
+        &__lead {
+            width: 100%;
+            margin: rem(30) 0 rem(15);
+            font-size: rem(22);
+            line-height: rem(32);
+            letter-spacing: 0.02em;
+            color: #0e2143;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        &__rows {
+            width: rem(610);
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: rem(55);
+
+            .company__row {
+                &:nth-child(1) .company__row-label img { width: rem(84.5);  height: rem(26.5); }
+                &:nth-child(2) .company__row-label img { width: rem(87);    height: rem(25.5); }
+                &:nth-child(3) .company__row-label img { width: rem(57);    height: rem(26); }
+                &:nth-child(4) .company__row-label img { width: rem(86.5);  height: rem(26); }
+                &:nth-child(5) .company__row-label img { width: rem(86);    height: rem(26); }
+                &:nth-child(6) .company__row-label img { width: rem(117.5); height: rem(26); }
+                &:nth-child(7) .company__row-label img { width: rem(86.5);  height: rem(26); }
+                &:nth-child(8) .company__row-label img { width: rem(178);   height: rem(26); }
+            }
+        }
+
+        &__row {
+            padding: 0 rem(10) rem(20);
+            border-bottom: 1px solid #0e2143;
+
+            & + & {
+                margin-top: rem(30);
+            }
+        }
+
+        &__row-label {
+            margin: 0;
+            font-weight: inherit;
+
+            img {
+                display: block;
+            }
+        }
+
+        &__row-txt {
+            margin: rem(6) 0 0;
+            font-size: rem(24);
+            line-height: rem(34);
+            letter-spacing: 0.1em;
+            color: #0e2143;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 400;
+        }
+    }
+}
+
+@include pc {
+    .company {
+        position: relative;
+        z-index: 1;
+        background-color: #ffffff;
+        padding-bottom: rem(100);
+
+        &__box {
+            position: relative;
+            overflow: visible;
+            background-color: #f7f8fa;
+            border-radius: rem(8);
+        }
+
+        &__bg {
+            position: absolute;
+            top: rem(-35);
+            left: rem(-60);
+            z-index: 2;
+
+            img {
+                display: block;
+                width: rem(136);
+                height: auto;
+            }
+        }
+
+        &__content {
+            width: rem(990);
+            margin: 0 auto;
+            padding-top: rem(110);
+            padding-bottom: rem(99);
+        }
+
+        &__title {
+            width: rem(742);
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+
+            img {
+                display: inline-block;
+                width: rem(286.5);
+                height: auto;
+            }
+        }
+
+        &__lead {
+            width: 100%;
+            margin: rem(20) 0 0;
+            font-size: rem(16);
+            line-height: rem(26);
+            letter-spacing: 0.12em;
+            color: #0e2143;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        &__rows {
+            width: rem(742);
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: rem(55);
+        }
+
+        &__row {
+            display: flex;
+            align-items: flex-start;
+            gap: rem(17);
+            padding-bottom: rem(16);
+            border-bottom: 1px solid #0e2143;
+
+            & + & {
+                margin-top: rem(19);
+            }
+
+            &:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+        }
+
+        &__row-label {
+            width: rem(126);
+            flex-shrink: 0;
+            padding-left: rem(11);
+            margin: rem(3) 0 0;
+            font-weight: inherit;
+
+            img {
+                display: block;
+                height: rem(17);
+                width: auto;
+            }
+        }
+
+        &__row-txt {
+            flex: 1;
+            margin: 0;
+            font-size: rem(14);
+            line-height: rem(25);
+            letter-spacing: 0.16em;
+            color: #0e2143;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 400;
+        }
+    }
+}

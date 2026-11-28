@@ -1,0 +1,108 @@
+@use '../base' as *;
+
+.plus {
+    color: #142d53;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    word-break: normal;
+}
+
+.phone-number {
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+}
+
+.plus-heading {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    font-size: rem(47);
+    line-height: 1.35;
+
+    small {
+        display: block;
+        margin-bottom: .35em;
+        font-size: .52em;
+    }
+}
+
+.issues__inner, .solution__inner, .reason__item {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: rem(46);
+    margin-inline: auto;
+
+    p {
+        margin-top: rem(22);
+        color: #222222;
+        font-size: rem(21);
+        line-height: 1.8;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin-inline: auto;
+    }
+
+    @include sp {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.issues__inner, .reason__item {
+    width: min(90%, #{rem(1200)});
+}
+
+.solution__inner {
+    width: min(90%, #{rem(1120)});
+}
+
+@include pc {
+    .issues__inner p,
+    .reason__item p {
+        margin-top: rem(36);
+        font-size: rem(18);
+        line-height: 2;
+        letter-spacing: .16rem;
+    }
+}
+
+@include sp {
+    .issues__inner {
+        width: min(92%, #{rem(1200)});
+    }
+
+    .solution__inner {
+        width: min(81%, #{rem(1120)});
+    }
+
+    .issues__inner p,
+    .reason__item p {
+        margin-top: rem(38);
+        line-height: 1.67;
+    }
+
+    .solution__inner p {
+        margin-top: rem(38);
+        font-size: rem(31);
+        line-height: 1.5;
+    }
+}
+
+.purchase, .vacancy {
+    min-width: 0;
+    margin: 0;
+    text-align: center;
+    color: #142d53;
+
+    figcaption {
+        font-size: rem(15);
+        line-height: 1.5;
+    }
+}
+
+@include pc {
+    .plus-page {
+        font-size: min(100vw * 16 / 1440, 1rem);
+    }
+}
