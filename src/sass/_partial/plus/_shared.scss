@@ -68,6 +68,27 @@
 }
 
 @include sp {
+    .plus > .header,
+    .plus > main > section,
+    .plus .fv {
+        isolation: isolate;
+    }
+
+    // Keep these sections paintable on iOS when the page is scrolled.
+    .plus > .header,
+    .plus .fv,
+    .plus > main > :is(.issues, .solution, .reason, .message-company, .plus-section--legal, .cta:not(#plus-contact)),
+    .plus .message-company > section,
+    .plus .solution__lead,
+    .plus .solution__inner,
+    .plus .reason__header,
+    .plus .reason__item,
+    .plus .reason__item--vacancy > div > :is(h3, p),
+    .plus .reason__item--vacancy .vacancy thead th,
+    .plus .reason__item--vacancy .vacancy > figcaption {
+        transform: translateZ(0);
+    }
+
     .issues__inner {
         width: min(92%, #{rem(1200)});
     }
@@ -105,4 +126,47 @@
     .plus-page {
         font-size: min(100vw * 16 / 1440, 1rem);
     }
+}
+
+
+/* Safari desktop paint */
+@include pc {
+  @supports (font: -apple-system-body) {
+    .plus > .header,
+    .plus > main > section,
+    .plus .fv,
+    .plus .fv__note,
+    .plus > footer,
+    .plus .solution__lead,
+    .plus .solution__inner,
+    .plus .reason__header,
+    .plus .reason__item,
+    .plus .reason__item--vacancy > div > :is(h3, p),
+    .plus .reason__item--vacancy .vacancy thead th,
+    .plus .reason__item--vacancy .vacancy > figcaption,
+    .plus .message-company > section {
+      transform: translateZ(0);
+    }
+
+    // Safari can paint the table body pseudo-element against the entire Reason item.
+    .plus .reason__item--vacancy .vacancy tbody::before {
+      content: none;
+    }
+
+    .plus .reason__item--vacancy .vacancy table {
+      position: relative;
+    }
+
+    .plus .reason__item--vacancy .vacancy table::before {
+      position: absolute;
+      z-index: -2;
+      inset: calc(12.5cqw + 2.7cqw) -5.25cqw 1.3cqw;
+      background: #fdfdfe;
+      content: '';
+    }
+
+    .plus .reason__item--vacancy .vacancy > figcaption {
+      color: #999999;
+    }
+  }
 }

@@ -88,6 +88,18 @@
             margin-top: rem(43);
         }
 
+        h3[data-type-artwork="scenario-succession"] {
+            margin-top: rem(-15);
+
+            > [data-artwork-device="sp"] {
+                position: relative;
+                left: 50%;
+                display: block;
+                max-width: calc(100% + #{rem(52)});
+                transform: translateX(-50%);
+            }
+        }
+
         .scenario-card__note {
             margin-top: rem(21);
             font-size: rem(18);
@@ -241,15 +253,6 @@
         tbody::before {
             right: rem(-30);
         }
-
-        tbody tr:nth-last-child(2) th {
-            border-bottom: var(--comparison-foot) solid transparent;
-        }
-
-        tbody tr:nth-last-child(2) td {
-            border-bottom: var(--comparison-foot) solid transparent;
-            border-radius: 0 0 rem(5) rem(5);
-        }
     }
 
     & &__hint, &__progress { display: none; }
@@ -268,10 +271,16 @@
     }
 
     @include pc {
-        &__note { margin-inline-end: rem(31); }
+        &__note {
+            margin-inline-end: rem(31);
+            letter-spacing: .2rem;
+        }
 
         .plus-section__note {
-            margin-inline: rem(204) rem(30);
+            margin-top: rem(11);
+            margin-inline: rem(204) rem(40);
+            font-size: rem(16);
+            letter-spacing: .24rem;
         }
     }
 
@@ -295,6 +304,16 @@
             min-width: rem(1583);
             border-spacing: var(--comparison-column-gap) 0;
             font-size: rem(29);
+            // Anchor the white band to the table box, independent of tbody positioning.
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    #fff 0 calc(var(--comparison-row-height) - var(--comparison-rule-width)),
+                    var(--comparison-rule-color) calc(var(--comparison-row-height) - var(--comparison-rule-width)) var(--comparison-row-height)
+                ) right bottom calc(var(--comparison-foot) + var(--comparison-row-height)) /
+                    calc(100% - var(--comparison-column-gap)) calc(2 * var(--comparison-row-height)) no-repeat,
+                linear-gradient(#fff, #fff) right bottom var(--comparison-foot) /
+                    calc(100% - var(--comparison-column-gap)) var(--comparison-row-height) no-repeat;
         }
 
         thead th {
@@ -316,6 +335,8 @@
                 }
             }
         }
+
+        tbody::before { content: none; }
 
         tbody th { font-size: rem(23); }
         &__tax-row { display: table-row; }
@@ -676,11 +697,6 @@
         pointer-events: none;
     }
 
-    @include sp {
-        &__magnifier {
-            display: none;
-        }
-    }
 }
 
 .comparison-heading__key {
@@ -714,11 +730,16 @@
         li {
             gap: 0;
             margin-top: rem(45);
-            padding: rem(56) rem(40) rem(52);
+            padding: rem(56) rem(40) rem(44);
 
             > span {
                 grid-area: 1 / 1;
                 z-index: 1;
+                margin-top: rem(6);
+            }
+
+            &:not(:first-child) > span {
+                margin-top: rem(39);
             }
 
             > div {
@@ -726,14 +747,15 @@
             }
 
             h3 {
-                padding: 0 0 rem(29) rem(94);
+                padding: 0 0 rem(25) rem(94);
                 font-size: rem(34);
             }
 
             p {
-                width: rem(524);
-                margin-top: rem(28);
-                margin-left: rem(52);
+                width: 100%;
+                max-width: 100%;
+                margin-top: rem(31);
+                margin-left: 0;
                 font-size: rem(28);
                 line-height: 1.43;
                 letter-spacing: .18rem;
@@ -748,7 +770,7 @@
         gap: rem(23);
         box-sizing: border-box;
         width: 100%;
-        margin-top: rem(63);
+        margin-top: rem(122);
         padding-inline-start: 4%;
         overflow-x: auto;
         scroll-padding-inline-start: 4%;

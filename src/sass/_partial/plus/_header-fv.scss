@@ -497,25 +497,13 @@
         &__credentials.sp-only {
             display: flex;
             justify-content: center;
-            gap: rem(24);
             padding: rem(10) rem(20) 0;
-        }
 
-        &__credentials &__company {
-            box-sizing: border-box;
-            width: rem(250);
-            min-height: rem(155);
-            padding-inline: rem(39);
-            font-size: rem(27);
-
-            &::before, &::after { height: rem(126); }
-
-            strong {
-                font-size: rem(49);
-                color: #8b690d;
+            img {
+                width: rem(599);
+                max-width: 100%;
+                height: auto;
             }
-
-            small { font-size: .6em; }
         }
 
         &__photo {
@@ -593,32 +581,4 @@
         letter-spacing: .04em;
     }
 
-    @include sp {
-        &--menu {
-            justify-content: center;
-            gap: rem(14);
-            min-height: rem(120);
-            padding: rem(9);
-            border-radius: rem(5);
-            background: linear-gradient(#535353, #202020);
-            color: #fff;
-        }
-
-        &--menu &__icon {
-            width: rem(54);
-            margin-top: rem(10);
-            filter: brightness(0) invert(1);
-        }
-
-        &--menu &__labels {
-            padding-inline: rem(2) rem(22);
-            font-size: rem(15);
-            letter-spacing: .16em;
-        }
-
-        &--menu &__number {
-            margin-top: rem(4);
-            font-size: rem(54);
-        }
-    }
 }

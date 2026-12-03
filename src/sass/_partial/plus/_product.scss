@@ -511,6 +511,8 @@
 
 @include sp {
     .solution {
+        background-color: #f5f3ef;
+
         > .plus-heading {
             font-size: rem(44);
 
@@ -520,17 +522,16 @@
         }
 
         &__lead {
-            margin-block: rem(50);
-
-            .type-artwork__image {
-                margin-left: rem(-20);
-            }
+            margin-block: rem(45) rem(50);
+            padding-inline: rem(52);
+            text-align: left;
         }
 
         &__inner {
             grid-template-columns: minmax(0, 1fr);
             padding-top: rem(68);
             padding-bottom: rem(53);
+            background-color: #ffffff;
         }
 
         &__purchase .purchase__note {
@@ -546,7 +547,9 @@
 
 @include sp {
     .issues {
-        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5vw), 0 100%);
+        clip-path: none;
+        // Match the 5vw rise of the diagonal across the full viewport.
+        background: linear-gradient(177.138deg, #eceae5 50%, #f5f3ef 50%) center bottom / 100% 5vw no-repeat #eceae5;
         padding-block: rem(54) rem(100.6);
 
         &__inner {

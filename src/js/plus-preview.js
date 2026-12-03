@@ -48,25 +48,10 @@ const contactBar = document.querySelector('#aristo-lp-cv');
 if (contactBar) {
     const sidebar = contactBar.querySelector('.cv-sidebar');
     const bottomBar = contactBar.querySelector('.fixed-footer');
-    const phonePanel = contactBar.querySelector('#cv-phone-panel');
-    const phoneToggle = contactBar.querySelector('.fixed-footer__link--phone');
-    const phoneClose = contactBar.querySelector('.cv-phone__close');
     const introEnd = document.querySelector('#plus-issues');
     const finalContact = document.querySelector('#plus-contact');
     const desktop = window.matchMedia('(min-width: 768px)');
     let frame = 0;
-
-    const closePhone = (returnFocus = true) => {
-        if (phonePanel.hidden) {
-            return;
-        }
-
-        phonePanel.hidden = true;
-        phoneToggle.setAttribute('aria-expanded', 'false');
-        if (returnFocus) {
-            phoneToggle.focus();
-        }
-    };
 
     const showBar = (bar, visible) => {
         bar.classList.toggle('is-hidden', !visible);
@@ -78,10 +63,6 @@ if (contactBar) {
         const visible = introEnd.getBoundingClientRect().top <= window.innerHeight * 0.38
             && finalContact.getBoundingClientRect().top >= window.innerHeight;
         const mobileVisible = visible && !desktop.matches;
-
-        if (!mobileVisible) {
-            closePhone(false);
-        }
 
         showBar(sidebar, visible && desktop.matches);
         showBar(bottomBar, mobileVisible);
@@ -96,28 +77,6 @@ if (contactBar) {
             frame = window.requestAnimationFrame(syncContactBar);
         }
     };
-
-    phoneToggle.addEventListener('click', () => {
-        if (!phonePanel.hidden) {
-            closePhone();
-            return;
-        }
-        phonePanel.hidden = false;
-        phoneToggle.setAttribute('aria-expanded', 'true');
-        phonePanel.querySelector('.cv-phone__primary').focus({ preventScroll: true });
-    });
-    phoneClose.addEventListener('click', () => closePhone());
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !phonePanel.hidden) {
-            event.preventDefault();
-            closePhone();
-        }
-    });
-    document.addEventListener('click', (event) => {
-        if (!phonePanel.hidden && !bottomBar.contains(event.target)) {
-            closePhone(false);
-        }
-    });
 
     window.addEventListener('scroll', scheduleSync, { passive: true });
     window.addEventListener('resize', scheduleSync);

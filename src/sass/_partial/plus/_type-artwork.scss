@@ -184,42 +184,40 @@
     }
 
     @each $slot, $width in (
-        fv-title: 687,
-        fv-intro: 497,
-        fv-credential-founded: 128,
-        fv-credential-listed: 146,
+        fv-title: 709.5,
+        fv-intro: 506,
         cta-lead: 547,
         cta-heading: 554,
         issues-heading: 658,
         solution-heading: 635,
-        solution-lead: 622,
+        solution-lead: 505,
         solution-product: 557,
         purchase-building: 66,
         purchase-floor: 94,
         purchase-unit: 109,
         reason-heading: 546,
-        reason-1-heading: 470,
+        reason-1-heading: 537,
         reason-2-heading: 540,
         reason-3-heading: 551,
         reason-4-heading: 443,
         scenarios-heading: 640,
         scenario-business: 317,
         scenario-office: 581,
-        scenario-succession: 402,
+        scenario-succession: 665,
         scenario-inflation: 300,
         comparison-heading: 594,
-        properties-heading: 624,
+        properties-heading: 675,
         properties-badge: 515,
         questions-heading: 348,
         questions-lead: 537,
         questions-checklist: 661,
-        question-1-heading: 407,
-        question-1-number: 60,
-        question-2-heading: 445,
-        question-2-number: 62,
-        question-3-heading: 364,
-        question-3-number: 62,
-        value-heading: 552,
+        question-1-heading: 475,
+        question-1-number: 74,
+        question-2-heading: 405,
+        question-2-number: 76,
+        question-3-heading: 405,
+        question-3-number: 76,
+        value-heading: 600,
         value-1-number: 176,
         value-1-heading: 651,
         value-1-callout: 147,
@@ -240,13 +238,9 @@
     }
 
     .fv__intro[data-type-artwork] {
-        padding: rem(23) rem(28) rem(23);
+        padding: rem(36) rem(28) rem(43);
 
-        &::after {
-            top: rem(115);
-            left: 16.3%;
-            right: 16.3%;
-        }
+        &::after { display: none; }
 
         .type-artwork__image {
             margin-inline: auto;
@@ -259,8 +253,8 @@
 
     .questions-layout > .questions-layout__magnifier {
         display: block;
-        top: rem(104);
-        right: rem(16);
+        top: 10rem;
+        right: -1.2rem;
         width: rem(150);
         z-index: 1;
     }
@@ -268,20 +262,6 @@
     .questions-layout > [data-type-artwork="questions-checklist"] {
         padding-block: 0;
         background: none;
-    }
-
-    .fv__credentials .fv__company:has([data-type-artwork]) {
-        &::before, &::after {
-            bottom: rem(-1);
-            width: rem(52);
-            height: rem(130);
-            background-size: 100% 100%;
-        }
-
-        .fv__stars {
-            margin-bottom: rem(15);
-            letter-spacing: .34em;
-        }
     }
 
     .fv__ttl[data-type-artwork] {

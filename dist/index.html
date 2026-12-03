@@ -2,14 +2,30 @@
 <html lang="ja" class="plus-page">
     <head>
         <meta charset="utf-8">
+        <!-- Google Tag Manager -->
+        <script>
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-5JWPCN2');
+        </script>
+        <!-- End Google Tag Manager -->
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="robots" content="noindex">
-        <title>
-            ARISTO PLUS | ADワークス
-        </title>
-        <link rel="stylesheet" href="css/plus-preview.css">
+        <title>オフィス区分所有権 ARISTO PLUS（アリストプラス）｜株式会社エー・ディー・ワークス</title>
+        <meta name="description" content="ARISTO PLUS（アリストプラス）は、エー・ディー・ワークスが提供するオフィス区分所有権サービスです。都心のオフィスや店舗をフロア単位で購入でき、資産運用や自社利用に活用できます。資料請求・WEB相談は無料です。">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="ja_JP">
+        <meta property="og:site_name" content="ARISTO PLUS（アリストプラス）">
+        <meta property="og:title" content="オフィス区分所有権 ARISTO PLUS（アリストプラス）｜株式会社エー・ディー・ワークス">
+        <meta property="og:description" content="ARISTO PLUS（アリストプラス）は、エー・ディー・ワークスが提供するオフィス区分所有権サービスです。都心のオフィスや店舗をフロア単位で購入でき、資産運用や自社利用に活用できます。資料請求・WEB相談は無料です。">
+        <meta name="twitter:card" content="summary">
+        <link rel="stylesheet" href="css/plus-preview.css?v=safari-vacancy-band-20261130">
     </head>
     <body class="plus">
+        <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5JWPCN2" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
         <header class="header">
             <div class="header__inner inner">
                 <picture><img class="header__logo" src="images/plus-logo.webp" alt="ARISTO PLUS" width="500" height="74"></picture>
@@ -22,8 +38,8 @@
                             <span class="header-phone__hours">受付時間：9:00～18:00（土日祝日除く）</span>
                         </span>
                     </a>
-                    <a class="header__asset" href="https://aristo.re-adworks.com/web-consultation/"><img src="images/aristo-header-consult.webp" alt="専門スタッフに無料相談" width="534" height="112"></a>
-                    <a class="header__asset" href="https://aristo.re-adworks.com/document-request/"><img src="images/aristo-header-document.webp" alt="無料で資料を受け取る" width="534" height="112"></a>
+                    <a class="header__asset" data-form-link="web-consultation"><img src="images/aristo-header-consult.webp" alt="専門スタッフに無料相談" width="534" height="112"></a>
+                    <a class="header__asset" data-form-link="document-request"><img src="images/aristo-header-document.webp" alt="無料で資料を受け取る" width="534" height="112"></a>
                 </div>
                 <button class="header__menu-toggle" type="button" aria-label="お問い合わせメニューを開く" aria-controls="header-menu" aria-expanded="false"><span></span></button>
             </div>
@@ -37,20 +53,23 @@
                 <div class="header-menu__actions">
                     <div>
                         <p class="header-menu__label">気軽な質問だけでもOK！ WEB面談</p>
-                        <a class="header-menu__asset" href="https://aristo.re-adworks.com/web-consultation/"><img src="images/aristo-header-consult-sp.webp" alt="専門スタッフに無料で相談する" width="1220" height="246"></a>
+                        <a class="cta__btn" data-form-link="web-consultation">
+                        <span class="cta__btn-copy">専門スタッフに<span class="cta__btn-line">無料で相談する</span></span>
+                        <span class="cta__arrow" aria-hidden="true"></span>
+                    </a>
                     </div>
                     <div>
                         <p class="header-menu__label">ARISTO PLUSがよくわかる資料を配布中</p>
-                        <a class="header-menu__asset" href="https://aristo.re-adworks.com/document-request/"><img src="images/aristo-header-document-sp.webp" alt="無料で資料を受け取る" width="1220" height="246"></a>
+                        <a class="cta__btn cta__btn--document" data-form-link="document-request">
+                        <span class="cta__btn-copy">無料で<span class="cta__btn-line">資料を受け取る</span></span>
+                        <span class="cta__arrow" aria-hidden="true"></span>
+                        <img class="cta__book" src="images/plus-document-book.webp" alt="" width="48" height="54">
+                    </a>
                     </div>
                     <div>
                         <p class="header-menu__label">お電話でのご相談はこちら</p>
-                        <a class="header-menu__asset header-phone header-phone--menu" href="tel:08002221104">
-                            <img class="header-phone__icon" src="images/aristo-free-call.webp" alt="" width="78" height="60">
-                            <span class="header-phone__copy">
-                                <span class="header-phone__labels"><span>フリーコール</span><span class="header-phone__mnemonic">いい投資</span></span>
-                                <span class="header-phone__number phone-number">0800-222-1104</span>
-                            </span>
+                        <a class="header-menu__asset cta__phone" href="tel:08002221104">
+                            <img src="images/aristo-header-tel-sp.webp" alt="0800-222-1104" width="1220" height="240">
                         </a>
                         <p class="header-menu__hours">受付時間：9:00～18:00（土日祝日除く）</p>
                     </div>
@@ -62,16 +81,15 @@
                 <section class="fv" aria-labelledby="fv-title">
                     <picture class="fv__photo"><source media="(max-width: 767px)" srcset="images/plus-fv-buildings-sp.webp" width="1500" height="1028"><img src="images/plus-fv-buildings.webp" alt="" width="1000" height="592" fetchpriority="high"></picture>
                     <div class="fv__inner inner">
-                        <div class="fv__intro" data-type-artwork="fv-intro"><img class="type-artwork__image" data-artwork-device="pc" src="images/fv-intro-pc.webp" width="1284" height="166" alt="オフィスや店舗の実需利用にも。都心プライムエリアの「区分所有」という選択。"><img class="type-artwork__image" data-artwork-device="sp" src="images/fv-intro-sp.webp" width="994" height="412" alt="不動産賃貸業進出、オフィスや店舗の実需利用にも。都心プライムエリアの「区分所有」という選択。"></div>
+                        <div class="fv__intro" data-type-artwork="fv-intro"><img class="type-artwork__image" data-artwork-device="pc" src="images/fv-intro-pc.webp" width="1284" height="166" alt="オフィスや店舗の実需利用にも。都心プライムエリアの「区分所有」という選択。"><img class="type-artwork__image" data-artwork-device="sp" src="images/fv-intro-sp.webp" width="1012" height="344" alt="オフィスや店舗の実需利用にも。都心プライムエリアの「区分所有」という選択。"></div>
                         <h1 class="fv__ttl" id="fv-title" data-type-artwork="fv-title">
                             <img class="type-artwork__image" data-artwork-device="pc" src="images/fv-title-pc.webp" width="1266" height="312" alt="大事な資金を、効率的に実物不動産へ変える。">
-                            <img class="type-artwork__image" data-artwork-device="sp" src="images/fv-title-sp.webp" width="1374" height="558" alt="大事な資金を、最も効率的に実物不動産へ変える。">
+                            <img class="type-artwork__image" data-artwork-device="sp" src="images/fv-title-sp.webp" width="1419" height="566" alt="大事な資金を、効率的に実物不動産へ変える。">
                         </h1>
                         <p class="fv__company pc-only">
                             <span class="fv__stars" aria-hidden="true"><span>★</span>★<span>★</span></span><span data-type-artwork="fv-credential-company"><img class="type-artwork__image" data-artwork-device="pc" src="images/fv-credential-company-pc.webp" width="918" height="134" alt="創業1886年 東証プライム上場企業 ADワークスグループのグループ会社"></span></p>
                         <div class="fv__credentials sp-only">
-                            <p class="fv__company"><span class="fv__stars" aria-hidden="true"><span>★</span>★<span>★</span></span><span data-type-artwork="fv-credential-founded"><img class="type-artwork__image" data-artwork-device="sp" src="images/fv-credential-founded-sp.webp" width="256" height="154" alt="創業 1886 年"></span></p>
-                            <p class="fv__company"><span class="fv__stars" aria-hidden="true"><span>★</span>★<span>★</span></span><span data-type-artwork="fv-credential-listed"><img class="type-artwork__image" data-artwork-device="sp" src="images/fv-credential-listed-sp.webp" width="292" height="156" alt="東証プライム 上場"></span></p>
+                            <img src="images/fv-credential-company-sp.webp" width="1198" height="304" alt="創業1886年 東証プライム上場企業 ADワークスグループのグループ会社">
                         </div>
                     </div>
                 </section>
@@ -92,20 +110,17 @@
                     <div class="cta__actions">
                         <div>
                             <p class="cta__label">気軽な質問だけでもOK！ WEB面談</p>
-                            <a class="cta__btn" href="https://aristo.re-adworks.com/web-consultation/">
-                                <picture>
-                                    <source media="(max-width: 767px)" srcset="images/aristo-header-consult-sp.webp" width="1220" height="246">
-                                    <img src="images/aristo-cta-consult.webp" alt="専門スタッフに無料で相談する" width="860" height="164">
-                                </picture>
+                            <a class="cta__btn" data-form-link="web-consultation">
+                                <span class="cta__btn-copy">専門スタッフに<span class="cta__btn-line">無料で相談する</span></span>
+                                <span class="cta__arrow" aria-hidden="true"></span>
                             </a>
                         </div>
                         <div>
                             <p class="cta__label">ARISTO PLUSがよくわかる資料を配布中</p>
-                            <a class="cta__btn" href="https://aristo.re-adworks.com/document-request/">
-                                <picture>
-                                    <source media="(max-width: 767px)" srcset="images/aristo-header-document-sp.webp" width="1220" height="246">
-                                    <img src="images/aristo-cta-document.webp" alt="無料で資料を受け取る" width="860" height="164">
-                                </picture>
+                            <a class="cta__btn cta__btn--document" data-form-link="document-request">
+                                <span class="cta__btn-copy">無料で<span class="cta__btn-line">資料を受け取る</span></span>
+                                <span class="cta__arrow" aria-hidden="true"></span>
+                                <img class="cta__book" src="images/plus-document-book.webp" alt="" width="48" height="54">
                             </a>
                         </div>
                     </div>
@@ -133,7 +148,7 @@
                             <img class="type-artwork__image" data-artwork-device="sp" src="images/issues-heading-sp.webp" loading="lazy" width="1316" height="466" alt="好立地の不動産投資に 立ちはだかる 「資金」と「管理」の壁">
                         </h2>
                         <p>
-                            不動産を所有するなら誰もが好立地の物件を選びたいもの。しかし、一棟ビルとなれば数十億円規模となり、資金調達や情報収集のハードルは極めて高くなります。<br />さらに、日々のテナント対応や突発的な修繕コストなど、管理運営の煩わしさもオーナー様の大きな負担となります。
+                            不動産を所有するなら誰もが好立地の物件を選びたいもの。しかし、一棟ビルとなれば数十億円規模となり、資金調達や情報収集のハードルは極めて高くなります。<br>さらに、日々のテナント対応や突発的な修繕コストなど、管理運営の煩わしさもオーナー様の大きな負担となります。
                         </p>
                     </div><picture><img src="images/plus-issues.webp" alt="" width="423" height="370"></picture>
                 </div>
@@ -151,7 +166,7 @@
                 </h2>
                 <p class="solution__lead" data-type-artwork="solution-lead">
                     <img class="type-artwork__image" data-artwork-device="pc" src="images/solution-lead-pc.webp" loading="lazy" width="1786" height="202" alt="数十億円の「一棟」に比べ、「フロア単位」であれば 比較的少額から投資が可能">
-                    <img class="type-artwork__image" data-artwork-device="sp" src="images/solution-lead-sp.webp" loading="lazy" width="1244" height="316" alt="数十億円の「一棟」と 数百万円の「小口」の間を埋める、 第3の最適解">
+                    <img class="type-artwork__image" data-artwork-device="sp" src="images/solution-lead-sp.webp" loading="lazy" width="1010" height="316" alt="数十億円の「一棟」に比べ、「フロア単位」であれば比較的少額から投資が可能">
                 </p>
                 <div class="solution__inner inner">
                     <div>
@@ -198,7 +213,7 @@
                         <div>
                             <h3 class="plus-heading" data-type-artwork="reason-1-heading">
                                 <picture class="type-artwork__image">
-                                    <source media="(max-width: 767px)" srcset="images/reason-1-number-sp.webp" width="940" height="414">
+                                    <source media="(max-width: 767px)" srcset="images/reason-1-number-sp.webp" width="1074" height="414">
                                     <img src="images/reason-1-number-pc.webp" loading="lazy" width="904" height="348" alt="REASON 01 資産価値が比較的落ちにくい「東京エリア」の厳選物件">
                                 </picture>
                             </h3>
@@ -237,16 +252,17 @@
                             <p>
                                 区分マンションと同じ所有権であるため、区分所有権を担保として融資を活用する投資も可能です。自己資金を抑えながらレバレッジを効かせ、資金効率良く東京エリアへの不動産へ投資ができます。
                             </p>
-                            <p class="reason__note">※借入割合50％の計算例です。融資の利用可否及び条件は、お客様、物件及び金融機関の審査により異なります。</p>
+                            <p class="reason__note sp-only">※借入割合50％の計算例です。融資の利用可否及び条件は、お客様、物件及び金融機関の審査により異なります。</p>
                         </div>
                         <figure class="reason__finance">
                             <picture>
                                 <source media="(max-width: 767px)" srcset="images/plus-reason-finance-sp.webp" width="1214" height="724">
                                 <img src="images/plus-reason-finance-pc.webp" width="956" height="574" alt="借入割合50％の計算例。自己資金1.5億円に対し、融資を活用する場合はローン7,500万円と自己資金7,500万円" loading="lazy">
                             </picture>
+                            <figcaption class="pc-only">※借入割合50％の計算例です。融資の利用可否及び条件は、お客様、物件及び金融機関の審査により異なります。</figcaption>
                         </figure>
                     </li>
-                    <li class="reason__item">
+                    <li class="reason__item reason__item--vacancy">
                         <div>
                             <h3 class="plus-heading" data-type-artwork="reason-4-heading">
                                 <picture class="type-artwork__image">
@@ -323,7 +339,7 @@
                                 </tbody>
                             </table>
                             <figcaption>
-                                ※原則、故意・過失による損傷は借主、<br />経年劣化や通常損耗は貸主（オーナー）負担となります。
+                                ※原則、故意・過失による損傷は借主、<br>経年劣化や通常損耗は貸主（オーナー）負担となります。
                             </figcaption>
                         </figure>
                     </li>
@@ -337,7 +353,7 @@
                     </picture>
                 </h2>
                 <p class='plus-section__lead'>
-                    企業様の財務状況や事業計画、または個人<br class="sp-only" />オーナー様の資産背景に合わせて、<br />オフィス区分所有権『ARISTO PLUS』は<br class="sp-only" />多様な価値を提供します。<br />単なる投資商品にとどまらない、戦略的な<br class="sp-only" />活用方法をご紹介します。
+                    企業様の財務状況や事業計画、または個人<br class="sp-only">オーナー様の資産背景に合わせて、<br>オフィス区分所有権『ARISTO PLUS』は<br class="sp-only">多様な価値を提供します。<br>単なる投資商品にとどまらない、戦略的な<br class="sp-only">活用方法をご紹介します。
                 </p>
                 <div class="scenario-grid">
                     <article>
@@ -368,7 +384,7 @@
                         <div class="scenario-card__body">
                             <h3 data-type-artwork="scenario-succession">
                                 <img class="type-artwork__image" data-artwork-device="pc" src="images/scenario-succession-pc.webp" loading="lazy" width="886" height="136" alt="本業を守り、次世代へ つなぐための「もう一つの柱」">
-                                <img class="type-artwork__image" data-artwork-device="sp" src="images/scenario-succession-sp.webp" loading="lazy" width="804" height="186" alt="財務戦略と スムーズな事業承継">
+                                <img class="type-artwork__image" data-artwork-device="sp" src="images/scenario-succession-sp.webp" loading="lazy" width="1198" height="186" alt="本業を守り、次世代へ つなぐための「もう一つの柱」">
                             </h3>
                             <p>
                                 本業に依存しない収益を確保しながら、分割・整理がしやすい形で保有可能です。「経営のリスク分散」と「次世代への円滑な承継」を両立できる、現実的な資産形成手段として注目されています。
@@ -394,7 +410,7 @@
                     <img class="type-artwork__image" data-artwork-device="sp" src="images/comparison-heading-sp.webp" loading="lazy" width="1188" height="342" alt="他の資産運用手法との 比較">
                 </h2>
                 <p class='plus-section__lead'>
-                    実物不動産のメリットである<br class="sp-only" />「融資利用」や「損益通算」を享受しつつ、<br class="pc-only" />1棟投資のネックとなる<br class="sp-only" />「初期費用」や「管理の手間」を<br class="sp-only" />大幅に削減した合理的な手法です。
+                    実物不動産のメリットである<br class="sp-only">「融資利用」や「損益通算」を享受しつつ、<br class="pc-only">1棟投資のネックとなる<br class="sp-only">「初期費用」や「管理の手間」を<br class="sp-only">大幅に削減した合理的な手法です。
                 </p>
                 <div class="comparison-layout">
                     <div class="comparison-layout__viewport">
@@ -469,8 +485,9 @@
                             <span>スクロールできます</span>
                         </div>
                     </div>
+                    <p class="comparison-layout__note pc-only">※要件・審査あり</p>
                     <p class='plus-section__note'>
-                        実物不動産であるため、賃貸事業から生じた損失を他の所得と通算できる場合があります。<br />通算の可否及び範囲は、法人・個人の別、所得の区分及び損失の原因により異なりますので、<br />詳細は税理士等の専門家にご確認ください。
+                        実物不動産であるため、賃貸事業から生じた損失を他の所得と通算できる場合があります。<br>通算の可否及び範囲は、法人・個人の別、所得の区分及び損失の原因により異なりますので、<br>詳細は税理士等の専門家にご確認ください。
                     </p>
                     <input class="comparison-layout__progress" type="range" min="0" max="1000" value="0" aria-label="比較表の横スクロール" hidden>
                 </div>
@@ -478,7 +495,7 @@
             <section class="plus-section plus-section--properties">
                 <h2 class="plus-heading plus-section__title" data-type-artwork="properties-heading">
                     <img class="type-artwork__image" data-artwork-device="pc" src="images/properties-heading-pc.webp" loading="lazy" width="1560" height="286" alt="不動産のプロが、運用にこだわった 「都市部の不動産」">
-                    <img class="type-artwork__image" data-artwork-device="sp" src="images/properties-heading-sp.webp" loading="lazy" width="1248" height="478" alt="不動産のプロが、運用にこだわった 「 都市部の 不動産」">
+                    <img class="type-artwork__image" data-artwork-device="sp" src="images/properties-heading-sp.webp" loading="lazy" width="1349" height="610" alt="不動産のプロが、運用にこだわった 「 都市部の 不動産」">
                 </h2>
                 <div class="property-grid" id="plus-properties" role="region" aria-label="ARISTO PLUSの物件紹介" tabindex="0">
                     <article>
@@ -507,7 +524,7 @@
                                 <span class="property-card__train" aria-hidden="true"></span>
                                 <span class="property-card__access-note">※2</span>
                                 <ul class="property-card__access" aria-label="交通アクセス">
-                                    <li>東京メトロ銀座線・千代田線・半蔵門線<br class="pc-only" />「表参道」駅（A3出口）から<span class="property-card__walk">徒歩4分</span></li>
+                                    <li>東京メトロ銀座線・千代田線・半蔵門線<br class="pc-only">「表参道」駅（A3出口）から<span class="property-card__walk">徒歩4分</span></li>
                                     <li>東京メトロ銀座線「外苑前」駅（3出口）から<span class="property-card__walk">徒歩7分</span></li>
                                 </ul>
                             </div>
@@ -523,8 +540,8 @@
                                 <span class="property-card__train" aria-hidden="true"></span>
                                 <span class="property-card__access-note">※2</span>
                                 <ul class="property-card__access" aria-label="交通アクセス">
-                                    <li>東京メトロ日比谷線・都営浅草線<br class="pc-only" />「人形町」駅（A6出口）から<span class="property-card__walk">徒歩1分</span></li>
-                                    <li>東京メトロ半蔵門線<br class="pc-only" />「水天宮前」駅（8出口）から<span class="property-card__walk">徒歩4分</span></li>
+                                    <li>東京メトロ日比谷線・都営浅草線<br class="pc-only">「人形町」駅（A6出口）から<span class="property-card__walk">徒歩1分</span></li>
+                                    <li>東京メトロ半蔵門線<br class="pc-only">「水天宮前」駅（8出口）から<span class="property-card__walk">徒歩4分</span></li>
                                     <li>都営新宿線「浜町」駅（A2出口）から<span class="property-card__walk">徒歩9分</span></li>
                                     <li>東京メトロ東西線・東京メトロ銀座線・都営浅草線「日本橋」駅（10出口）から<span class="property-card__walk">徒歩10分</span></li>
                                 </ul>
@@ -532,13 +549,13 @@
                         </div>
                     </article>
                 </div>
-                <div class="property-pagination sp-only" aria-label="物件を切り替える">
+                <div class="property-pagination sp-only" role="group" aria-label="物件を切り替える">
                     <button type="button" aria-controls="plus-properties" aria-label="神保町を表示" aria-current="true"></button>
                     <button type="button" aria-controls="plus-properties" aria-label="北青山を表示"></button>
                     <button type="button" aria-controls="plus-properties" aria-label="日本橋人形町を表示"></button>
                 </div>
                 <p class="plus-section__note">
-                    ※1 最新の販売状況はお問い合わせください。<br />※2 所要時間は対象物件に最も近い出口からの距離です。
+                    ※1 最新の販売状況はお問い合わせください。 <br class="sp-only">※2 所要時間は対象物件に最も近い出口からの距離です。
                 </p>
             </section>
             <section class="cta cta--navy" aria-labelledby="cta-title-properties">
@@ -550,20 +567,17 @@
                     <div class="cta__actions">
                         <div>
                             <p class="cta__label">気軽な質問だけでもOK！ WEB面談</p>
-                            <a class="cta__btn" href="https://aristo.re-adworks.com/web-consultation/">
-                                <picture>
-                                    <source media="(max-width: 767px)" srcset="images/aristo-header-consult-sp.webp" width="1220" height="246">
-                                    <img src="images/aristo-cta-consult.webp" alt="専門スタッフに無料で相談する" width="860" height="164">
-                                </picture>
+                            <a class="cta__btn" data-form-link="web-consultation">
+                                <span class="cta__btn-copy">専門スタッフに<span class="cta__btn-line">無料で相談する</span></span>
+                                <span class="cta__arrow" aria-hidden="true"></span>
                             </a>
                         </div>
                         <div>
                             <p class="cta__label">ARISTO PLUSがよくわかる資料を配布中</p>
-                            <a class="cta__btn" href="https://aristo.re-adworks.com/document-request/">
-                                <picture>
-                                    <source media="(max-width: 767px)" srcset="images/aristo-header-document-sp.webp" width="1220" height="246">
-                                    <img src="images/aristo-cta-document.webp" alt="無料で資料を受け取る" width="860" height="164">
-                                </picture>
+                            <a class="cta__btn cta__btn--document" data-form-link="document-request">
+                                <span class="cta__btn-copy">無料で<span class="cta__btn-line">資料を受け取る</span></span>
+                                <span class="cta__arrow" aria-hidden="true"></span>
+                                <img class="cta__book" src="images/plus-document-book.webp" alt="" width="48" height="54">
                             </a>
                         </div>
                     </div>
@@ -600,11 +614,11 @@
                     </h3>
                     <ol>
                         <li>
-                            <span data-type-artwork="question-1-number"><img class="type-artwork__image" data-artwork-device="pc" src="images/question-1-number-pc.webp" loading="lazy" width="128" height="96" alt="Q1"><img class="type-artwork__image" data-artwork-device="sp" src="images/checklist_list-chk01-sp.webp" loading="lazy" width="118" height="146" alt="CHECK 01"></span>
+                            <span data-type-artwork="question-1-number"><img class="type-artwork__image" data-artwork-device="pc" src="images/question-1-number-pc.webp" loading="lazy" width="128" height="96" alt="Q1"><img class="type-artwork__image" data-artwork-device="sp" src="images/checklist_list-chk01-sp.webp" loading="lazy" width="148" height="114" alt="Q1"></span>
                             <div>
                                 <h3 data-type-artwork="question-1-heading">
                                     <img class="type-artwork__image" data-artwork-device="pc" src="images/question-1-heading-pc.webp" loading="lazy" width="1250" height="54" alt="その会社は、何年先まで存続できる体制ですか？">
-                                    <img class="type-artwork__image" data-artwork-device="sp" src="images/question-1-heading-sp.webp" loading="lazy" width="814" height="162" alt="その会社は、何年先まで 責任を持てますか？">
+                                    <img class="type-artwork__image" data-artwork-device="sp" src="images/question-1-heading-sp.webp" loading="lazy" width="814" height="160" alt="その会社は、何年先まで存続できる体制ですか？">
                                 </h3>
                                 <p>
                                     事業会社の継続性や安定性は、投資判断において重要な要素の一つです。創業年数や上場区分など、長期的な「企業体力」は十分でしょうか。
@@ -612,11 +626,11 @@
                             </div>
                         </li>
                         <li>
-                            <span data-type-artwork="question-2-number"><img class="type-artwork__image" data-artwork-device="pc" src="images/question-2-number-pc.webp" loading="lazy" width="132" height="96" alt="Q2"><img class="type-artwork__image" data-artwork-device="sp" src="images/checklist_list-chk02-sp.webp" loading="lazy" width="123" height="146" alt="CHECK 02"></span>
+                            <span data-type-artwork="question-2-number"><img class="type-artwork__image" data-artwork-device="pc" src="images/question-2-number-pc.webp" loading="lazy" width="132" height="96" alt="Q2"><img class="type-artwork__image" data-artwork-device="sp" src="images/checklist_list-chk02-sp.webp" loading="lazy" width="152" height="114" alt="Q2"></span>
                             <div>
                                 <h3 data-type-artwork="question-2-heading">
                                     <img class="type-artwork__image" data-artwork-device="pc" src="images/question-2-heading-pc.webp" loading="lazy" width="1432" height="50" alt="その商品は長期的に資産価値が守られると感じられますか？">
-                                    <img class="type-artwork__image" data-artwork-device="sp" src="images/checklist_list-chk02_ttl-sp.webp" loading="lazy" width="889" height="250" alt="商品は長期的な資産価値が 守られるものとして 作られていますか？">
+                                    <img class="type-artwork__image" data-artwork-device="sp" src="images/question-2-heading-sp.webp" loading="lazy" width="726" height="250" alt="その商品は長期的に資産価値が守られると感じられますか？">
                                 </h3>
                                 <p>
                                     「市場に合った適正な価格での購入」「不動産としての質（立地・修繕状況）」が伴っていないと、将来の資産価値は守れません。
@@ -624,11 +638,11 @@
                             </div>
                         </li>
                         <li>
-                            <span data-type-artwork="question-3-number"><img class="type-artwork__image" data-artwork-device="pc" src="images/question-3-number-pc.webp" loading="lazy" width="132" height="96" alt="Q3"><img class="type-artwork__image" data-artwork-device="sp" src="images/checklist_list-chk03-sp.webp" loading="lazy" width="123" height="146" alt="CHECK 03"></span>
+                            <span data-type-artwork="question-3-number"><img class="type-artwork__image" data-artwork-device="pc" src="images/question-3-number-pc.webp" loading="lazy" width="132" height="96" alt="Q3"><img class="type-artwork__image" data-artwork-device="sp" src="images/checklist_list-chk03-sp.webp" loading="lazy" width="152" height="114" alt="Q3"></span>
                             <div>
                                 <h3 data-type-artwork="question-3-heading">
                                     <img class="type-artwork__image" data-artwork-device="pc" src="images/question-3-heading-pc.webp" loading="lazy" width="1668" height="54" alt="良い点だけではなくリスクやデメリットも説明されていますか？">
-                                    <img class="type-artwork__image" data-artwork-device="sp" src="images/checklist_list-chk03_ttl-sp.webp" loading="lazy" width="726" height="158" alt="リスクやデメリットも 説明されていますか？">
+                                    <img class="type-artwork__image" data-artwork-device="sp" src="images/question-3-heading-sp.webp" loading="lazy" width="728" height="252" alt="良い点だけではなくリスクやデメリットも説明されていますか？">
                                 </h3>
                                 <p>
                                     当社は、価格変動や売却時の損失の可能性を含め、ご判断に必要な事項を書面によりご説明しています。
@@ -640,7 +654,7 @@
             </section>
             <section class="plus-section plus-section--value">
                 <h2 class="plus-heading plus-section__title" data-type-artwork="value-heading">
-                    <span class="type-artwork__image type-artwork__decorated" data-artwork-device="pc"><span class="type-artwork__band type-artwork__band--blue" aria-hidden="true" style="--artwork-x: 50.053%; --artwork-y: 8.333%; --artwork-w: 95.326%; --artwork-h: 24.561%"></span><img src="images/value-heading-pc.webp" loading="lazy" width="1904" height="456" alt="140年の歴史と、プライム上場グループの信頼。「不動産のプロ」として、安心できる運用体制をご提供。ADワークスが提供する価値"></span><span class="type-artwork__image type-artwork__decorated" data-artwork-device="sp"><span class="type-artwork__band type-artwork__band--blue" aria-hidden="true" style="--artwork-x: 50.543%; --artwork-y: 4.110%; --artwork-w: 57.518%; --artwork-h: 12.785%"></span><span class="type-artwork__band type-artwork__band--blue" aria-hidden="true" style="--artwork-x: 50.091%; --artwork-y: 18.836%; --artwork-w: 74.275%; --artwork-h: 12.785%"></span><img src="images/value-heading-sp.webp" loading="lazy" width="1104" height="876" alt="140年の歴史と、プライム上場の信頼。「不動産のプロ」として、安心できる運用体制をご提供。ADワークスが提供する価値"></span>
+                    <span class="type-artwork__image type-artwork__decorated" data-artwork-device="pc"><span class="type-artwork__band type-artwork__band--blue" aria-hidden="true" style="--artwork-x: 50.053%; --artwork-y: 8.333%; --artwork-w: 95.326%; --artwork-h: 24.561%"></span><img src="images/value-heading-pc.webp" loading="lazy" width="1904" height="456" alt="140年の歴史と、プライム上場グループの信頼。「不動産のプロ」として、安心できる運用体制をご提供。ADワークスが提供する価値"></span><img class="type-artwork__image" data-artwork-device="sp" src="images/value-heading-sp.webp" loading="lazy" width="1200" height="932" alt="140年の歴史と、プライム上場グループの信頼。「不動産のプロ」として、安心できる運用体制をご提供。ADワークスが提供する価値">
                 </h2>
                 <div class="value-rows">
                     <article class="value-row">
@@ -652,7 +666,7 @@
                                 <img class="type-artwork__image" data-artwork-device="sp" src="images/value-1-heading-sp.webp" loading="lazy" width="1302" height="304" alt="創業1886年。東証プライム上場の 信用力と、一棟不動産の プロとしての「実業知見」。">
                             </h3>
                             <p>
-                                当社ADワークスは長年の一棟収益不動産の売買・再生事業で<br class="pc-only" />培ってきた膨大なナレッジを有する収益不動産専業の会社です。
+                                当社ADワークスは長年の一棟収益不動産の売買・再生事業で<br class="pc-only">培ってきた膨大なナレッジを有する収益不動産専業の会社です。
                             </p>
                             <aside>
                                 <strong data-type-artwork="value-1-callout"><img class="type-artwork__image" data-artwork-device="pc" src="images/reason_difference-pc.webp" loading="lazy" width="281" height="37" alt="ここが違う"><img class="type-artwork__image" data-artwork-device="sp" src="images/reason_difference-sp.webp" loading="lazy" width="374" height="56" alt="ここが違う"></strong>
@@ -671,7 +685,7 @@
                                 <img class="type-artwork__image" data-artwork-device="sp" src="images/value-2-heading-sp.webp" loading="lazy" width="1246" height="304" alt="厳選された好立地の不動産のみ。 プロの目利きで仕入れた 資産を商品化。">
                             </h3>
                             <p>
-                                表面的な知名度のみならず、将来価値も見極めた立地を選定し<br class="pc-only" />ています。プロの視点で適正価格を見極め、堅実な仕入れを徹<br class="pc-only" />底しています。
+                                表面的な知名度のみならず、将来価値も見極めた立地を選定し<br class="pc-only">ています。プロの視点で適正価格を見極め、堅実な仕入れを徹<br class="pc-only">底しています。
                             </p>
                             <aside>
                                 <strong data-type-artwork="value-2-callout"><img class="type-artwork__image" data-artwork-device="pc" src="images/reason_difference-pc.webp" loading="lazy" width="281" height="37" alt="ここが違う"><img class="type-artwork__image" data-artwork-device="sp" src="images/reason_difference-sp.webp" loading="lazy" width="374" height="56" alt="ここが違う"></strong>
@@ -689,7 +703,7 @@
                                 <picture class="type-artwork__image"><source media="(max-width: 767px)" srcset="images/value-3-heading-sp.webp" width="1246" height="302"><img src="images/value-3-heading-pc.webp" loading="lazy" width="952" height="242" alt="確かな運営力を武器に、 机上の空論ではない、 自社一貫体制による「守る力」。"></picture>
                             </h3>
                             <p>
-                                「オーナー様の利益の最大化」をモットーに、不動産のプロと<br class="pc-only" />して当社で管理運営体制を敷いています。<br />退去確定後、速やかにテナント募集活動を開始し、高稼働の維<br class="pc-only" />持を目指します。
+                                「オーナー様の利益の最大化」をモットーに、不動産のプロと<br class="pc-only">して当社で管理運営体制を敷いています。<br>退去確定後、速やかにテナント募集活動を開始し、高稼働の維<br class="pc-only">持を目指します。
                             </p>
                             <aside>
                                 <strong data-type-artwork="value-3-callout"><img class="type-artwork__image" data-artwork-device="pc" src="images/reason_difference-pc.webp" loading="lazy" width="281" height="37" alt="ここが違う"><img class="type-artwork__image" data-artwork-device="sp" src="images/reason_difference-sp.webp" loading="lazy" width="374" height="56" alt="ここが違う"></strong>
@@ -711,13 +725,13 @@
                             
 </h2>
                             <p>
-                                株式会社エー・ディー・ワークスの<br class="sp-only" />親会社である<br class="pc-only" />ADワークスグループは、<br class="sp-only" />明治19年の創業以来、<br class="pc-only" />激動の時代を<br class="sp-only" />しなやかに変化しながら乗り越えてまいりました。
+                                株式会社エー・ディー・ワークスの<br class="sp-only">親会社である<br class="pc-only">ADワークスグループは、<br class="sp-only">明治19年の創業以来、<br class="pc-only">激動の時代を<br class="sp-only">しなやかに変化しながら乗り越えてまいりました。
                             </p>
                             <p>
-                                私たちが大切にしているのは、「変えること」と「変えないこと」のバランスです。<br class="sp-only" />時代の変化には柔軟に対応しながらも、<br class="sp-only" />お客様からの信頼という本質、<br />そしてプロフェッショナルとしての<br class="sp-only" />誠実な姿勢は決して変えません。
+                                私たちが大切にしているのは、「変えること」と「変えないこと」のバランスです。<br class="sp-only">時代の変化には柔軟に対応しながらも、<br class="sp-only">お客様からの信頼という本質、<br>そしてプロフェッショナルとしての<br class="sp-only">誠実な姿勢は決して変えません。
                             </p>
                             <p>
-                                この「140年の適応力」こそが、<br class="sp-only" />皆様の大切な資産を長期にわたり<br />守り抜くための、私たちの最大の強みです。
+                                この「140年の適応力」こそが、<br class="sp-only">皆様の大切な資産を長期にわたり<br>守り抜くための、私たちの最大の強みです。
                             </p>
                         </div>
                         <figure>
@@ -833,7 +847,7 @@
                         <div>
                             <span>A.</span>
                             <p>
-                                賃料等の収入から、PMフィー（マスターリース会社である（株）エー・ディー・ワークスへの賃貸管理報酬）および発生した専有部分の修繕費を控除した金額を送金いたします。<br /><br />※火災保険料及び固定資産税・都市計画税は、別途お客様ご自身でお支払いいただきます。
+                                賃料等の収入から、PMフィー（マスターリース会社である（株）エー・ディー・ワークスへの賃貸管理報酬）および発生した専有部分の修繕費を控除した金額を送金いたします。<br><br>※火災保険料及び固定資産税・都市計画税は、別途お客様ご自身でお支払いいただきます。
                             </p>
                         </div>
                     </details>
@@ -898,20 +912,17 @@
                     <div class="cta__actions">
                         <div>
                             <p class="cta__label">気軽な質問だけでもOK！ WEB面談</p>
-                            <a class="cta__btn" href="https://aristo.re-adworks.com/web-consultation/">
-                                <picture>
-                                    <source media="(max-width: 767px)" srcset="images/aristo-header-consult-sp.webp" width="1220" height="246">
-                                    <img src="images/aristo-cta-consult.webp" alt="専門スタッフに無料で相談する" width="860" height="164">
-                                </picture>
+                            <a class="cta__btn" data-form-link="web-consultation">
+                                <span class="cta__btn-copy">専門スタッフに<span class="cta__btn-line">無料で相談する</span></span>
+                                <span class="cta__arrow" aria-hidden="true"></span>
                             </a>
                         </div>
                         <div>
                             <p class="cta__label">ARISTO PLUSがよくわかる資料を配布中</p>
-                            <a class="cta__btn" href="https://aristo.re-adworks.com/document-request/">
-                                <picture>
-                                    <source media="(max-width: 767px)" srcset="images/aristo-header-document-sp.webp" width="1220" height="246">
-                                    <img src="images/aristo-cta-document.webp" alt="無料で資料を受け取る" width="860" height="164">
-                                </picture>
+                            <a class="cta__btn cta__btn--document" data-form-link="document-request">
+                                <span class="cta__btn-copy">無料で<span class="cta__btn-line">資料を受け取る</span></span>
+                                <span class="cta__arrow" aria-hidden="true"></span>
+                                <img class="cta__book" src="images/plus-document-book.webp" alt="" width="48" height="54">
                             </a>
                         </div>
                     </div>
@@ -936,57 +947,45 @@
             <aside class="cv-sidebar pc-only is-hidden" aria-label="お問い合わせ" inert>
                 <ul class="cv-sidebar__list">
                     <li class="cv-sidebar__item">
-                        <a href="https://aristo.re-adworks.com/web-consultation/" class="cv-sidebar__link">
-                            <img class="cv-sidebar__img" src="images/cv_consult-btn.webp" alt="無料で相談する" width="109" height="116">
+                        <a data-form-link="web-consultation" class="cv-sidebar__link cv-sidebar__link--consult">
+                            <img src="images/plus-contact-envelope.webp" alt="">
+                            <span>無料で<br>相談する</span>
                         </a>
                     </li>
                     <li class="cv-sidebar__item">
-                        <a href="https://aristo.re-adworks.com/document-request/" class="cv-sidebar__link">
-                            <img class="cv-sidebar__img" src="images/cv_document-btn.webp" alt="無料で資料を受け取る" width="109" height="116">
+                        <a data-form-link="document-request" class="cv-sidebar__link cv-sidebar__link--document">
+                            <img src="images/plus-document-book.webp" alt="" width="48" height="54">
+                            <span>無料で資料<br>を受け取る</span>
                         </a>
                     </li>
                     <li class="cv-sidebar__item cv-sidebar__item--phone">
                         <a href="tel:08002221104" class="cv-sidebar__link">
                             <img class="cv-sidebar__img" src="images/cv_tel-btn.webp" alt="電話で相談 0800-222-1104 受付 9:00〜18:00（土日祝休）" width="109" height="131">
                         </a>
-                        <a href="tel:0120540949" class="cv-sidebar__fallback">
-                            <span class="cv-sidebar__fallback-label">繋がりにくい<br>場合は</span>
-                            <span class="cv-sidebar__fallback-number phone-number">0120-540-<br>949</span>
-                        </a>
                     </li>
                 </ul>
             </aside>
             <aside class="fixed-footer sp-only is-fixed is-hidden" aria-label="お問い合わせ" inert>
-                <div class="cv-phone" id="cv-phone-panel" role="region" aria-label="電話でのお問い合わせ" hidden>
-                    <button class="cv-phone__close" type="button" aria-label="電話番号の案内を閉じる"></button>
-                    <div class="cv-phone__content">
-                        <a class="cv-phone__primary" href="tel:08002221104">
-                            <span class="cv-phone__label">TEL：</span>
-                            <span class="phone-number">0800-222-<ruby class="tel-num-ruby">1104<rt>いい投資</rt></ruby></span>
-                        </a>
-                        <p class="cv-phone__hours">受付時間 9:00〜18:00(土日祝日を除く)</p>
-                        <a class="cv-phone__fallback" href="tel:0120540949">
-                            <span class="cv-phone__fallback-label">繋がりにくい場合は</span>
-                            <span class="phone-number">0120-540-949</span>
-                        </a>
-                    </div>
-                </div>
                 <div class="fixed-footer__inner">
                     <ul class="fixed-footer__list">
                         <li class="fixed-footer__item">
-                            <a href="https://aristo.re-adworks.com/web-consultation/" class="fixed-footer__link">
-                                <img class="fixed-footer__img" src="images/fixed-footer-consult-sp-261120.webp" alt="WEBで相談" width="223" height="130">
+                            <a data-form-link="web-consultation" class="fixed-footer__link fixed-footer__link--consult">
+                                <img src="images/plus-contact-envelope.webp" alt="">
+                                <span>無料で<br>相談する</span>
                             </a>
                         </li>
                         <li class="fixed-footer__item">
-                            <a href="https://aristo.re-adworks.com/document-request/" class="fixed-footer__link">
-                                <img class="fixed-footer__img" src="images/fixed-footer-document-sp-261120.webp" alt="資料請求" width="223" height="130">
+                            <a data-form-link="document-request" class="fixed-footer__link fixed-footer__link--document">
+                                <img src="images/plus-document-book.webp" alt="" width="48" height="54">
+                                <span>無料で資料<br>を受け取る</span>
                             </a>
                         </li>
                         <li class="fixed-footer__item">
-                            <button type="button" class="fixed-footer__link fixed-footer__link--phone" aria-expanded="false" aria-controls="cv-phone-panel">
-                                <img class="fixed-footer__img" src="images/fixed-footer-phone-sp-261120.webp" alt="電話相談 受付 9:00〜18:00（土日祝休）" width="223" height="130">
-                            </button>
+                            <a class="fixed-footer__link fixed-footer__link--phone" href="tel:08002221104">
+                                <img src="images/aristo-free-call.webp" alt="" width="78" height="60">
+                                <span class="fixed-footer__number phone-number">0800-222-1104</span>
+                                <span class="fixed-footer__hours">受付 9:00〜18:00<br>（土日祝休）</span>
+                            </a>
                         </li>
                     </ul>
                 </div>
